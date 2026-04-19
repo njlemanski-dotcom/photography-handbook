@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Field Guide · Photography Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600;1,7..72,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f10;
+    --surface: #161a1c;
+    --surface2: #1e2325;
+    --border: #2a3035;
+    --border2: #3a4550;
+    --text: #e8e4dc;
+    --muted: #7a8a92;
+    --accent: #f4a623;
+    --accent2: #e8643a;
+    --accent3: #5bb8d4;
+    --accent4: #7fc97f;
+    --danger: #e85555;
+    --radius: 4px;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'Literata', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(160deg, #0d0f10 0%, #1a1f22 50%, #0f1518 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .logo span { color: var(--accent); }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    border: 1px solid var(--border2);
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); border-color: var(--border2); }
+  .nav-btn.active { color: var(--accent); border-color: var(--accent); background: rgba(244,166,35,0.08); }
+
+  /* PAGES */
+  .page { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+  .page.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* SECTION HEADERS */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 42px;
+    letter-spacing: 4px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .section-subtitle {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border2); }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .icon { font-size: 16px; }
+
+  .card p { font-size: 15px; color: var(--text); margin-bottom: 8px; font-weight: 300; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* GRID LAYOUTS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media(max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* EXPOSURE TRIANGLE */
+  .triangle-viz {
+    position: relative;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    margin: 20px 0;
+    text-align: center;
+    overflow: hidden;
+  }
+  .triangle-viz::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(244,166,35,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tri-svg { width: 100%; max-width: 340px; height: auto; margin: 0 auto; display: block; }
+
+  /* SCALES / SLIDERS */
+  .scale-container { margin: 16px 0; }
+  .scale-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .scale-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: visible;
+    margin-bottom: 4px;
+  }
+  .scale-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .scale-markers {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* INTERACTIVE CALCULATOR */
+  .calc-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .calc-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    margin-bottom: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media(max-width:480px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .form-group select, .form-group input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group select:focus, .form-group input:focus { border-color: var(--accent); }
+
+  .btn {
+    background: var(--accent);
+    color: #0d0f10;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+  .btn:hover { background: #ffb94a; }
+  .btn.secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border2); }
+  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .result-box {
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-top: 14px;
+    display: none;
+  }
+  .result-box.show { display: block; animation: fadeIn 0.3s; }
+  .result-value {
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .result-note {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .tag-orange { background: rgba(244,166,35,0.15); color: var(--accent); border: 1px solid rgba(244,166,35,0.3); }
+  .tag-blue { background: rgba(91,184,212,0.1); color: var(--accent3); border: 1px solid rgba(91,184,212,0.25); }
+  .tag-green { background: rgba(127,201,127,0.1); color: var(--accent4); border: 1px solid rgba(127,201,127,0.25); }
+  .tag-red { background: rgba(232,85,85,0.1); color: var(--danger); border: 1px solid rgba(232,85,85,0.25); }
+
+  /* DECISION TREE */
+  .decision-tree { position: relative; }
+  .dt-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .dt-node:hover { border-color: var(--border2); }
+  .dt-node.question { border-left: 3px solid var(--accent3); }
+  .dt-node.answer { border-left: 3px solid var(--accent4); background: rgba(127,201,127,0.05); }
+  .dt-node.warning { border-left: 3px solid var(--accent); }
+
+  .dt-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .dt-text { font-size: 14px; font-weight: 300; }
+  .dt-options { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .dt-opt-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .dt-opt-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .dt-result {
+    display: none;
+    padding: 14px;
+    margin-top: 10px;
+    background: var(--bg);
+    border: 1px solid var(--accent4);
+    border-radius: var(--radius);
+    animation: fadeIn 0.3s;
+  }
+  .dt-result.show { display: block; }
+  .dt-result h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--accent4);
+    margin-bottom: 8px;
+  }
+  .dt-result p { font-size: 13px; font-weight: 300; margin-bottom: 6px; }
+
+  /* CHEAT SHEET TABLE */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid rgba(42,48,53,0.6); font-weight: 300; vertical-align: top; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .mono { font-family: var(--font-mono); font-size: 12px; }
+
+  /* HISTOGRAM VIZ */
+  .histogram {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 60px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px;
+    margin: 10px 0;
+  }
+  .hist-bar {
+    flex: 1;
+    border-radius: 1px;
+    min-height: 2px;
+    transition: height 0.3s ease;
+  }
+
+  /* APERTURE DIAGRAM */
+  .aperture-diagram {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+  .aperture-circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .aperture-svg { display: block; }
+  .aperture-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .aperture-label strong { display: block; color: var(--accent); font-size: 14px; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* ACCORDION */
+  .accordion-item { border-bottom: 1px solid var(--border); }
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text);
+    user-select: none;
+    gap: 10px;
+  }
+  .accordion-header:hover { color: var(--accent); }
+  .accordion-arrow { color: var(--muted); transition: transform 0.2s; font-size: 14px; }
+  .accordion-item.open .accordion-arrow { transform: rotate(180deg); color: var(--accent); }
+  .accordion-body { display: none; padding: 0 0 16px; font-size: 14px; font-weight: 300; line-height: 1.7; }
+  .accordion-item.open .accordion-body { display: block; animation: fadeIn 0.2s; }
+
+  /* QUICK LOOKUP CHIPS */
+  .chip-grid { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .chip:hover, .chip.active { background: var(--accent); color: #0d0f10; border-color: var(--accent); }
+
+  /* HIGHLIGHT BLOCKS */
+  .highlight {
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 14px;
+    font-weight: 300;
+  }
+  .highlight-orange { background: rgba(244,166,35,0.08); border-left: 3px solid var(--accent); }
+  .highlight-blue { background: rgba(91,184,212,0.06); border-left: 3px solid var(--accent3); }
+  .highlight-green { background: rgba(127,201,127,0.06); border-left: 3px solid var(--accent4); }
+  .highlight-red { background: rgba(232,85,85,0.06); border-left: 3px solid var(--danger); }
+
+  .highlight strong { color: var(--accent); font-style: italic; font-weight: 600; }
+  .highlight-blue strong { color: var(--accent3); }
+  .highlight-green strong { color: var(--accent4); }
+  .highlight-red strong { color: var(--danger); }
+
+  /* PROGRESS INDICATOR */
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    margin-bottom: 20px;
+    border-radius: 1px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 1px;
+    transition: width 0.4s ease;
+  }
+
+  /* SCROLL TO TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    color: #0d0f10;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    transition: all 0.2s;
+  }
+  .scroll-top.show { display: flex; }
+  .scroll-top:hover { background: #ffb94a; transform: scale(1.1); }
+
+  /* RULE OF THIRDS VIZ */
+  .rot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .rot-cell {
+    border: 1px solid rgba(91,184,212,0.2);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .rot-cell.intersect::after {
+    content: '✦';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 20px;
+  }
+  .rot-cell:hover { background: rgba(244,166,35,0.05); }
+
+  /* STEP COUNTER */
+  .steps { counter-reset: steps; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    counter-increment: steps;
+  }
+  .step-num {
+    min-width: 32px;
+    height: 32px;
+    background: var(--accent);
+    color: #0d0f10;
+    font-family: var(--font-display);
+    font-size: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .step-body { font-size: 14px; font-weight: 300; }
+
+  /* SEARCH */
+  .search-wrap { position: relative; margin-bottom: 20px; }
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 10px 14px 10px 36px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+
+  /* ISO NOISE VIZ */
+  .noise-preview {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  .noise-box {
+    flex: 1;
+    min-width: 70px;
+    height: 70px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+  .noise-box span { font-size: 13px; color: var(--accent); font-weight: 500; z-index: 1; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 1px;
+  }
+
+  /* TOOLTIP */
+  .tooltip-wrap { position: relative; display: inline-block; }
+  .tooltip-wrap .tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+    color: var(--text);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 50;
+  }
+  .tooltip-wrap:hover .tooltip { opacity: 1; }
+
+  u { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+  em { font-style: italic; color: var(--muted); }
+
+  /* LIGHT CONDITION CARDS */
+  .light-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  @media(max-width:480px) { .light-grid { grid-template-columns: 1fr; } }
+
+  .light-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .light-card:hover { border-color: var(--border2); }
+  .light-card.active { border-color: var(--accent); background: rgba(244,166,35,0.05); }
+  .light-card-icon { font-size: 24px; margin-bottom: 6px; }
+  .light-card-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .light-card-settings { font-family: var(--font-mono); font-size: 11px; color: var(--muted); line-height: 1.8; }
+  .light-detail { display: none; margin-top: 10px; font-size: 13px; font-weight: 300; }
+  .light-card.active .light-detail { display: block; }
+
+  /* GLOSSARY */
+  .glossary-search { margin-bottom: 16px; }
+  .glossary-item {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    transition: opacity 0.2s;
+  }
+  .glossary-term { font-family: var(--font-mono); font-size: 13px; color: var(--accent); margin-bottom: 4px; font-weight: 500; }
+  .glossary-def { font-size: 14px; font-weight: 300; }
+  .glossary-item.hidden { display: none; }
+
+  /* ====== MASTERY PAGE STYLES ====== */
+
+  /* SUMMARY+DEPTH EXPANDABLE CARDS */
+  .expand-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .expand-card:hover { border-color: var(--border2); }
+  .expand-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    gap: 12px;
+    user-select: none;
+  }
+  .expand-summary-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .expand-icon { font-size: 20px; flex-shrink: 0; }
+  .expand-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); }
+  .expand-snip { font-size: 12px; color: var(--muted); font-weight: 300; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .expand-arrow { color: var(--muted); font-size: 18px; flex-shrink: 0; transition: transform 0.25s, color 0.2s; }
+  .expand-card.open .expand-arrow { transform: rotate(180deg); color: var(--accent); }
+  .expand-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    animation: fadeIn 0.25s ease;
+  }
+  .expand-card.open .expand-body { display: block; }
+  .expand-body p { font-size: 14px; font-weight: 300; line-height: 1.7; margin-bottom: 8px; }
+  .expand-body p:last-child { margin-bottom: 0; }
+
+  /* MANUAL MODE DIAL */
+  .m-dial {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .m-dial-btn {
+    flex: 1;
+    min-width: 80px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .m-dial-btn:hover, .m-dial-btn.active { border-color: var(--accent); background: rgba(244,166,35,0.07); }
+  .m-dial-label { font-family: var(--font-display); font-size: 22px; letter-spacing: 2px; color: var(--accent); }
+  .m-dial-sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .m-dial-detail { display: none; padding: 14px; background: var(--bg); border-top: 1px solid var(--border); margin-top: 8px; border-radius: 0 0 var(--radius) var(--radius); font-size: 13px; font-weight: 300; animation: fadeIn 0.2s; }
+  .m-dial-detail.show { display: block; }
+
+  /* SCENARIO FLIPCARDS */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  @media(max-width: 480px) { .scenario-grid { grid-template-columns: 1fr; } }
+  .scenario-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .scenario-card:hover { border-color: var(--border2); }
+  .scenario-card.open { border-color: var(--accent3); }
+  .scenario-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .scenario-card-icon { font-size: 22px; }
+  .scenario-card-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent3); }
+  .scenario-card-pill { font-family: var(--font-mono); font-size: 10px; color: var(--accent); background: rgba(244,166,35,0.12); border: 1px solid rgba(244,166,35,0.25); border-radius: 2px; padding: 1px 6px; display: inline-block; margin-bottom: 4px; }
+  .scenario-card-detail { display: none; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 13px; font-weight: 300; line-height: 1.7; animation: fadeIn 0.2s; }
+  .scenario-card.open .scenario-card-detail { display: block; }
+
+  /* FOCUS SITUATION TABS */
+  .focus-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .focus-tab {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .focus-tab:hover { color: var(--text); }
+  .focus-tab.active { background: var(--accent3); color: #0d0f10; border-color: var(--accent3); }
+  .focus-panel { display: none; animation: fadeIn 0.25s; }
+  .focus-panel.active { display: block; }
+
+  /* COMPOSITION BREAK CARDS */
+  .break-rule {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .break-rule-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .break-rule-header:hover { background: rgba(255,255,255,0.02); }
+  .break-rule-left { display: flex; align-items: center; gap: 10px; }
+  .break-rule-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); }
+  .break-rule-verdict { font-size: 10px; font-family: var(--font-mono); padding: 2px 8px; border-radius: 2px; }
+  .verdict-keep { background: rgba(127,201,127,0.15); color: var(--accent4); border: 1px solid rgba(127,201,127,0.3); }
+  .verdict-break { background: rgba(232,100,58,0.12); color: var(--accent2); border: 1px solid rgba(232,100,58,0.3); }
+  .verdict-both { background: rgba(91,184,212,0.1); color: var(--accent3); border: 1px solid rgba(91,184,212,0.25); }
+  .break-rule-body { display: none; padding: 0 14px 14px; font-size: 13px; font-weight: 300; line-height: 1.7; border-top: 1px solid var(--border); }
+  .break-rule.open .break-rule-body { display: block; animation: fadeIn 0.2s; }
+  .break-rule.open { border-color: var(--border2); }
+
+  /* METER TOGGLE */
+  .meter-visual {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 12px 0;
+    justify-content: center;
+  }
+  .meter-seg {
+    height: 16px;
+    flex: 1;
+    border-radius: 1px;
+    position: relative;
+    transition: opacity 0.3s;
+  }
+  .meter-tick {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .meter-needle {
+    width: 2px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 1px;
+    margin: 0 4px;
+    position: relative;
+    transition: margin-left 0.5s ease;
+  }
+
+  /* BACKLIGHT STEPS */
+  .bl-step {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .bl-step:last-child { border-bottom: none; }
+  .bl-num {
+    min-width: 28px;
+    height: 28px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .bl-content { flex: 1; }
+  .bl-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .bl-body { font-size: 13px; font-weight: 300; }
+
+  /* QUICK-FIRE TIPS */
+  .qf-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 300;
+  }
+  .qf-tip:last-child { border-bottom: none; }
+  .qf-tip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+  /* MASTERY SECTION NAV */
+  .msec-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 20px;
+    padding-bottom: 2px;
+  }
+  .msec-tabs::-webkit-scrollbar { display: none; }
+  .msec-tab {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+  }
+  .msec-tab:hover { color: var(--text); border-color: var(--border2); }
+  .msec-tab.active { color: var(--accent); border-color: var(--accent); background: rgba(244,166,35,0.06); }
+  .msec-panel { display: none; animation: fadeIn 0.3s; }
+  .msec-panel.active { display: block; }
+
+  /* EV METER BAR */
+  .ev-bar-wrap { margin: 14px 0; }
+  .ev-bar-track {
+    height: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ev-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #5bb8d4, #7fc97f, #f4a623, #e85555);
+    width: 50%;
+    transition: width 0.4s ease;
+  }
+  .ev-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div class="logo">FIELD<span>GUIDE</span></div>
+    <div class="badge">Photography Handbook</div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showPage('fundamentals',this)">Fundamentals</button>
+    <button class="nav-btn" onclick="showPage('exposure',this)">Exposure</button>
+    <button class="nav-btn" onclick="showPage('light',this)">Light</button>
+    <button class="nav-btn" onclick="showPage('composition',this)">Composition</button>
+    <button class="nav-btn" onclick="showPage('field',this)">In the Field</button>
+    <button class="nav-btn" onclick="showPage('calc',this)">Calculators</button>
+    <button class="nav-btn" onclick="showPage('cheatsheet',this)">Cheat Sheets</button>
+    <button class="nav-btn" onclick="showPage('mastery',this)">⚡ Mastery</button>
+    <button class="nav-btn" onclick="showPage('glossary',this)">Glossary</button>
+  </nav>
+</header>
+
+<!-- ============================= PAGE: FUNDAMENTALS ============================= -->
+<div class="page active" id="page-fundamentals">
+  <div class="section-title" style="color: var(--accent)">WHAT IS<br>PHOTOGRAPHY?</div>
+  <div class="section-subtitle">THE LANGUAGE OF LIGHT · START HERE</div>
+
+  <div class="highlight highlight-blue">
+    <strong>Core idea:</strong> Photography is the act of capturing light onto a sensor (or film). Every setting you adjust controls how much light reaches the sensor, where it's focused, and how motion appears. Master light, and you master photography.
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📷</span> How a camera works</div>
+    <p>Light from your scene passes through the <u>lens</u>, through an adjustable opening called the <u>aperture</u>, and hits the <u>sensor</u> (or film). The <u>shutter</u> controls how long the sensor is exposed to that light. The camera's <u>ISO</u> setting determines how sensitive the sensor is to the incoming light.</p>
+    <p>These three controls — aperture, shutter, ISO — form the <strong style="color:var(--accent)">Exposure Triangle</strong> and are the foundation of everything.</p>
+  </div>
+
+  <div class="triangle-viz">
+    <svg class="tri-svg" viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="170,20 310,210 30,210" stroke="#f4a623" stroke-width="1.5" fill="rgba(244,166,35,0.04)"/>
+      <circle cx="170" cy="20" r="28" fill="#1e2325" stroke="#f4a623" stroke-width="1.5"/>
+      <circle cx="310" cy="210" r="28" fill="#1e2325" stroke="#5bb8d4" stroke-width="1.5"/>
+      <circle cx="30" cy="210" r="28" fill="#1e2325" stroke="#7fc97f" stroke-width="1.5"/>
+      <text x="170" y="15" text-anchor="middle" font-family="'Bebas Neue'" font-size="10" fill="#f4a623" letter-spacing="1">ISO</text>
+      <text x="170" y="26" text-anchor="middle" font-family="'Bebas Neue'" font-size="8" fill="#7a8a92">SENSITIVITY</text>
+      <text x="310" y="205" text-anchor="middle" font-family="'Bebas Neue'" font-size="10" fill="#5bb8d4" letter-spacing="1">SHUTTER</text>
+      <text x="310" y="217" text-anchor="middle" font-family="'Bebas Neue'" font-size="8" fill="#7a8a92">TIME</text>
+      <text x="30" y="205" text-anchor="middle" font-family="'Bebas Neue'" font-size="10" fill="#7fc97f" letter-spacing="1">APERTURE</text>
+      <text x="30" y="217" text-anchor="middle" font-family="'Bebas Neue'" font-size="8" fill="#7a8a92">OPENING</text>
+      <text x="170" y="125" text-anchor="middle" font-family="'Bebas Neue'" font-size="16" fill="#e8e4dc" letter-spacing="3">EXPOSURE</text>
+      <text x="170" y="142" text-anchor="middle" font-family="'DM Mono'" font-size="9" fill="#7a8a92">ALL THREE MUST BALANCE</text>
+    </svg>
+  </div>
+
+  <div class="grid-3">
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <div class="card-title" style="font-size:15px">ISO</div>
+      <p style="font-size:13px">Sensor sensitivity. Higher ISO = brighter image but more noise/grain. Keep it as low as possible.</p>
+      <div class="tag tag-orange">100–400 = clean</div>
+      <div class="tag tag-red" style="margin-top:4px">3200+ = noisy</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent3)">
+      <div class="card-title" style="font-size:15px; color:var(--accent3)">SHUTTER</div>
+      <p style="font-size:13px">How long the sensor is exposed. Fast = freezes motion. Slow = motion blur, more light.</p>
+      <div class="tag tag-blue">1/1000 = freeze</div>
+      <div class="tag tag-blue" style="margin-top:4px">1/30 = blur</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent4)">
+      <div class="card-title" style="font-size:15px; color:var(--accent4)">APERTURE</div>
+      <p style="font-size:13px">Size of the lens opening. Controls depth of field — how much is in focus front to back.</p>
+      <div class="tag tag-green">f/1.8 = blurry BG</div>
+      <div class="tag tag-green" style="margin-top:4px">f/16 = all sharp</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title" style="font-size: 28px; color: var(--accent3)">CAMERA MODES</div>
+  <p style="font-size:14px; font-weight:300; margin-bottom:14px; color:var(--muted)">The dial on top of your camera. Each mode gives you a different level of control.</p>
+
+  <div class="accordion-item open">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>🅜 Manual (M) — Full control</span>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <p>You set aperture, shutter speed, and ISO yourself. Nothing changes automatically. The exposure meter in the viewfinder tells you if you're over or underexposed. <strong style="color:var(--accent)">Best for: studio, landscapes, any situation where light doesn't change quickly.</strong></p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Av / A — Aperture Priority</span>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <p>You set the aperture, the camera picks the shutter speed automatically. <strong style="color:var(--accent)">Best for: portraits (control blur), landscapes (control depth). Most used mode for non-action photography.</strong> You still control ISO.</p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Tv / S — Shutter Priority</span>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <p>You set the shutter speed, the camera picks the aperture. <strong style="color:var(--accent)">Best for: sports, wildlife, birds in flight, any fast-moving subject.</strong> Set 1/500 or faster to freeze action.</p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>P — Program</span>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <p>Camera picks both aperture and shutter, but you can still dial in exposure compensation (+/-). Good for quick shooting when you don't want to think. <strong style="color:var(--accent)">Best for: casual events, unfamiliar situations.</strong></p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Auto — Full auto</span>
+      <span class="accordion-arrow">▾</span>
+    </div>
+    <div class="accordion-body">
+      <p>Camera controls everything including ISO. Disables flash control and many other features. <em>Not recommended if you want creative control — use P mode instead.</em></p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title" style="font-size: 28px; color: var(--accent4)">FOCUS BASICS</div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent4)">Autofocus Modes</div>
+    <table>
+      <tr><th>Mode</th><th>Use for</th></tr>
+      <tr><td class="mono">AF-S / One-Shot</td><td>Still subjects. Locks focus when you half-press shutter.</td></tr>
+      <tr><td class="mono">AF-C / AI Servo</td><td>Moving subjects. Continuously tracks focus as subject moves.</td></tr>
+      <tr><td class="mono">AF-A / AI Focus</td><td>Switches between modes automatically. Unreliable — avoid.</td></tr>
+      <tr><td class="mono">MF</td><td>Manual focus. Use for macro, night, shooting through glass/fences.</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight highlight-orange">
+    <strong>Pro tip:</strong> Use a single AF point (not zone/auto) when shooting portraits. Place it on the nearest eye. In AF-C, activate tracking with the back-focus button (BBF) instead of the shutter.
+  </div>
+</div>
+
+<!-- ============================= PAGE: EXPOSURE ============================= -->
+<div class="page" id="page-exposure">
+  <div class="section-title" style="color: var(--accent)">EXPOSURE</div>
+  <div class="section-subtitle">APERTURE · SHUTTER · ISO · METERING</div>
+
+  <!-- APERTURE -->
+  <div class="card">
+    <div class="card-title">⬤ Aperture (f-stop)</div>
+    <p>Aperture is the opening in your lens. <strong style="color:var(--accent)">Counterintuitive: larger number = smaller opening = more in focus but less light.</strong></p>
+
+    <div class="aperture-diagram">
+      <!-- f/1.8 -->
+      <div class="aperture-circle">
+        <svg class="aperture-svg" width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#1e2325" stroke="#2a3035" stroke-width="1"/>
+          <circle cx="32" cy="32" r="22" fill="#0d0f10"/>
+          <circle cx="32" cy="32" r="22" fill="rgba(244,166,35,0.15)" stroke="#f4a623" stroke-width="1"/>
+        </svg>
+        <div class="aperture-label"><strong>f/1.8</strong>wide open<br>blurry bg<br>low light</div>
+      </div>
+      <!-- f/4 -->
+      <div class="aperture-circle">
+        <svg class="aperture-svg" width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#1e2325" stroke="#2a3035" stroke-width="1"/>
+          <circle cx="32" cy="32" r="14" fill="#0d0f10"/>
+          <circle cx="32" cy="32" r="14" fill="rgba(244,166,35,0.12)" stroke="#f4a623" stroke-width="1"/>
+        </svg>
+        <div class="aperture-label"><strong>f/4</strong>portrait<br>some blur<br>versatile</div>
+      </div>
+      <!-- f/8 -->
+      <div class="aperture-circle">
+        <svg class="aperture-svg" width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#1e2325" stroke="#2a3035" stroke-width="1"/>
+          <circle cx="32" cy="32" r="8" fill="#0d0f10"/>
+          <circle cx="32" cy="32" r="8" fill="rgba(244,166,35,0.1)" stroke="#f4a623" stroke-width="1"/>
+        </svg>
+        <div class="aperture-label"><strong>f/8</strong>landscape<br>mostly sharp<br>daylight</div>
+      </div>
+      <!-- f/16 -->
+      <div class="aperture-circle">
+        <svg class="aperture-svg" width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="#1e2325" stroke="#2a3035" stroke-width="1"/>
+          <circle cx="32" cy="32" r="4" fill="#0d0f10"/>
+          <circle cx="32" cy="32" r="4" fill="rgba(244,166,35,0.08)" stroke="#f4a623" stroke-width="1"/>
+        </svg>
+        <div class="aperture-label"><strong>f/16</strong>all sharp<br>needs lots<br>of light</div>
+      </div>
+    </div>
+
+    <div class="highlight highlight-orange">
+      <strong>Depth of Field rule:</strong> Open aperture (f/1.8) + subject close + long focal length = maximum background blur (bokeh). Small aperture (f/16) + subject far + wide lens = everything sharp front to back.
+    </div>
+  </div>
+
+  <!-- SHUTTER -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent3)">⏱ Shutter Speed</div>
+
+    <div class="scale-container">
+      <div class="scale-label"><span>SLOW (more light, motion blur)</span><span>FAST (less light, freeze)</span></div>
+      <div class="scale-track">
+        <div class="scale-fill" style="width:100%; background: linear-gradient(90deg, var(--accent3), var(--accent));"></div>
+      </div>
+      <div class="scale-markers">
+        <span>30"</span><span>1"</span><span>1/30</span><span>1/125</span><span>1/500</span><span>1/2000</span><span>1/8000</span>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Speed</th><th>Use</th><th>Notes</th></tr>
+      <tr><td class="mono">30" – 1"</td><td>Night sky, light trails, intentional blur</td><td>Must use tripod</td></tr>
+      <tr><td class="mono">1/4 – 1/30</td><td>Waterfall silk effect, low light</td><td>Very hard to handhold</td></tr>
+      <tr><td class="mono">1/60 – 1/125</td><td>Casual walking, slow subjects</td><td>Minimum handhold for most lenses</td></tr>
+      <tr><td class="mono">1/250 – 1/500</td><td>People, cyclists, moderate action</td><td>Safe for most action</td></tr>
+      <tr><td class="mono">1/1000+</td><td>Birds, sports, cars, splashing water</td><td>Freezes fast motion</td></tr>
+    </table>
+
+    <div class="highlight highlight-blue">
+      <strong>Handholding rule:</strong> Your minimum safe shutter speed = 1 ÷ focal length. E.g. with a 50mm lens: 1/50 minimum. With a 200mm telephoto: 1/200 minimum. Image stabilization gives you ~2–4 stops extra.
+    </div>
+  </div>
+
+  <!-- ISO -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent4)">◈ ISO — Sensor Sensitivity</div>
+    <p>ISO amplifies the signal from your sensor. Higher ISO = brighter image, but also amplifies noise (grain). Each doubling of ISO = +1 stop of exposure.</p>
+
+    <div class="noise-preview">
+      <div class="noise-box" style="background: #141414;"><span>ISO 100</span>Clean</div>
+      <div class="noise-box" style="background: radial-gradient(ellipse at 30% 30%, #1a1a1a 0%, #141416 100%); background-size: 3px 3px;"><span>ISO 400</span>Minimal</div>
+      <div class="noise-box" style="background: repeating-linear-gradient(45deg, #16161a 0, #16161a 1px, #141414 0, #141414 4px);"><span>ISO 1600</span>Visible</div>
+      <div class="noise-box" style="background: repeating-linear-gradient(45deg, #1a181c 0, #1a181c 2px, #12121a 0, #12121a 5px);"><span>ISO 6400</span>Noisy</div>
+      <div class="noise-box" style="background: repeating-linear-gradient(30deg, #1c1822 0, #1c1822 2px, #10101a 0, #10101a 4px);"><span>ISO 25600</span>Extreme</div>
+    </div>
+
+    <div class="highlight highlight-green">
+      <strong>Field strategy:</strong> Set ISO last. Get your aperture and shutter where you want them for creative effect, then raise ISO just enough to get a good exposure. Modern cameras handle ISO 1600–3200 well; ISO 6400+ in emergencies only.
+    </div>
+  </div>
+
+  <!-- METERING -->
+  <div class="card">
+    <div class="card-title">🔲 Metering Modes</div>
+    <p>Metering tells the camera which part of the scene to read for exposure. This affects how the camera calculates the correct exposure.</p>
+    <table>
+      <tr><th>Mode</th><th>Reads</th><th>Best for</th></tr>
+      <tr><td class="mono">Evaluative / Matrix</td><td>Whole scene</td><td>Default. Works 90% of the time. Even lighting.</td></tr>
+      <tr><td class="mono">Center-weighted</td><td>Center of frame</td><td>Portraits, centered subjects</td></tr>
+      <tr><td class="mono">Spot</td><td>1–5% of frame</td><td>Backlit subjects, moon, concerts, precise metering</td></tr>
+      <tr><td class="mono">Highlight (Sony)</td><td>Brightest area</td><td>Prevent blown highlights in high-contrast scenes</td></tr>
+    </table>
+    <div class="highlight highlight-orange">
+      <strong>Backlight trick:</strong> Switch to spot meter, aim at your subject's face, lock exposure (AE-L button), recompose, shoot. Your subject will be correctly exposed even with a bright sky behind them.
+    </div>
+  </div>
+
+  <!-- EXPOSURE COMPENSATION -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent2)">±  Exposure Compensation</div>
+    <p>In any semi-auto mode (Av, Tv, P), dial in exposure compensation to override the camera's metering. The +/- button on your camera. Think of it as: <strong style="color:var(--accent)">"the camera is wrong by this much."</strong></p>
+    <table>
+      <tr><th>Scene</th><th>Compensation</th><th>Why</th></tr>
+      <tr><td>Snow / white subjects</td><td class="mono">+1 to +2</td><td>Camera underexposes white scenes</td></tr>
+      <tr><td>Dark / black subjects</td><td class="mono">-1 to -2</td><td>Camera overexposes dark scenes</td></tr>
+      <tr><td>Backlit subject</td><td class="mono">+1 to +2</td><td>Camera exposes for bright background</td></tr>
+      <tr><td>Sunny portraits</td><td class="mono">+0.3 to +0.7</td><td>Open shadows on faces</td></tr>
+      <tr><td>Sunset sky</td><td class="mono">-0.3 to -1</td><td>Preserve color, prevent washing out</td></tr>
+    </table>
+  </div>
+
+  <!-- HISTOGRAM -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent3)">📊 Reading the Histogram</div>
+    <p>The histogram shows the distribution of brightness in your image — left = blacks, right = whites. Use this instead of trusting your screen in bright sunlight.</p>
+
+    <div class="grid-3" style="gap: 10px; margin-top: 14px;">
+      <div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--accent4); letter-spacing:1px; margin-bottom:6px;">GOOD EXPOSURE</div>
+        <div class="histogram" id="hist-good"></div>
+        <div style="font-size:12px; color:var(--muted); font-weight:300">Bell curve, data within edges</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--danger); letter-spacing:1px; margin-bottom:6px;">OVEREXPOSED</div>
+        <div class="histogram" id="hist-over"></div>
+        <div style="font-size:12px; color:var(--muted); font-weight:300">Clipped right = blown highlights</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--accent3); letter-spacing:1px; margin-bottom:6px;">UNDEREXPOSED</div>
+        <div class="histogram" id="hist-under"></div>
+        <div style="font-size:12px; color:var(--muted); font-weight:300">Clipped left = crushed blacks</div>
+      </div>
+    </div>
+
+    <div class="highlight highlight-blue" style="margin-top:14px">
+      <strong>"Expose to the right" (ETTR):</strong> Push exposure as bright as possible without clipping highlights. Brighter RAW files contain more detail and less noise in shadows when edited.
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE: LIGHT ============================= -->
+<div class="page" id="page-light">
+  <div class="section-title" style="color: var(--accent)">LIGHT</div>
+  <div class="section-subtitle">QUALITY · DIRECTION · COLOR TEMPERATURE · WHITE BALANCE</div>
+
+  <div class="highlight highlight-orange">
+    <strong>The one truth:</strong> Photography is not about cameras — it's about light. The same scene photographed in different light looks like a completely different image. Learn to read and chase light.
+  </div>
+
+  <div class="card">
+    <div class="card-title">☀ Quality of Light</div>
+    <p><strong style="color:var(--accent)">Hard light</strong> comes from a small/distant source (direct sun at noon, bare flash). Creates strong shadows, high contrast, dramatic or unflattering depending on subject.</p>
+    <p><strong style="color:var(--accent)">Soft light</strong> comes from a large/nearby source (overcast sky, window light, bounced flash, softbox). Wraps around subjects, gentle shadows, generally flattering for portraits.</p>
+    <p><em>Rule of thumb: bigger source relative to subject = softer light.</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent3)">🧭 Direction of Light</div>
+    <table>
+      <tr><th>Direction</th><th>Effect</th><th>Good for</th></tr>
+      <tr><td class="mono">Front (flat)</td><td>Even, minimal shadows</td><td>Even exposure, passport photos, fill light</td></tr>
+      <tr><td class="mono">Side (45°)</td><td>Texture, shape, dimension</td><td>Portraits, products, architecture</td></tr>
+      <tr><td class="mono">Backlight / Rim</td><td>Silhouettes, glow, separation</td><td>Dramatic portraits, golden hour</td></tr>
+      <tr><td class="mono">Top-down</td><td>Raccoon eyes, harsh shadows</td><td>Usually unflattering; midday sun avoid</td></tr>
+      <tr><td class="mono">Under-light</td><td>Creepy/horror effect</td><td>Creative/horror editorial only</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent4)">🌡 Color Temperature & White Balance</div>
+    <p>Light has color. Warm orange light at sunrise/sunset, cool blue light on overcast days. White balance tells the camera (or tells you in editing) what "white" looks like so colors appear natural.</p>
+
+    <div style="margin: 14px 0;">
+      <div style="height: 24px; border-radius: 3px; background: linear-gradient(90deg, #2b5dbd, #5b88d4, #e0e8f8, #fff5e0, #ffd280, #ff8c30, #ff5c00); margin-bottom: 6px;"></div>
+      <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--muted);">
+        <span>2000K<br>Candle</span>
+        <span>3200K<br>Tungsten</span>
+        <span>4000K<br>Fluorescent</span>
+        <span>5200K<br>Daylight</span>
+        <span>6000K<br>Cloudy</span>
+        <span>7000K+<br>Shade</span>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>WB Preset</th><th>Kelvin</th><th>Use when</th></tr>
+      <tr><td class="mono">Auto (AWB)</td><td>varies</td><td>Default, works well in mixed lighting</td></tr>
+      <tr><td class="mono">Daylight ☀</td><td>~5200K</td><td>Sunny days outdoors</td></tr>
+      <tr><td class="mono">Shade 🏚</td><td>~7000K</td><td>Open shade (adds warmth)</td></tr>
+      <tr><td class="mono">Cloudy ☁</td><td>~6000K</td><td>Overcast sky (slightly warmer than AWB)</td></tr>
+      <tr><td class="mono">Tungsten 💡</td><td>~3200K</td><td>Indoor incandescent bulbs</td></tr>
+      <tr><td class="mono">Flash ⚡</td><td>~5500K</td><td>When using flash</td></tr>
+      <tr><td class="mono">Custom K</td><td>manual</td><td>When you need exact color</td></tr>
+    </table>
+
+    <div class="highlight highlight-blue">
+      <strong>Shoot RAW:</strong> If you shoot RAW files (not JPEG), white balance is completely adjustable in post with zero quality loss. Set it in-camera for a better chimping view, but don't stress it.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌅 Golden & Blue Hour</div>
+    <div class="grid-2">
+      <div>
+        <div class="tag tag-orange">GOLDEN HOUR</div>
+        <p style="font-size:13px; margin-top:8px; font-weight:300">~30–60 min after sunrise and before sunset. Light is warm, directional, and soft. The best outdoor photography light. Shadows are long and dramatic.</p>
+      </div>
+      <div>
+        <div class="tag tag-blue">BLUE HOUR</div>
+        <p style="font-size:13px; margin-top:8px; font-weight:300">~20–30 min before sunrise and after sunset. Soft, even, cool blue light. Great for cityscapes (lights balance with sky), architecture, and moody portraits.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT CONDITIONS INTERACTIVE -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent2)">⚡ Tap a Condition → Get Settings</div>
+    <div class="light-grid">
+
+      <div class="light-card" onclick="toggleLight(this)">
+        <div class="light-card-icon">☀️</div>
+        <div class="light-card-name">Bright Midday Sun</div>
+        <div class="light-card-settings">ISO 100<br>f/8–f/11<br>1/250–1/500</div>
+        <div class="light-detail">Harsh overhead light. Avoid portraits — shadows under eyes look bad. Seek shade or wait for golden hour. Use fill flash or reflector if you must shoot. Consider polarizing filter to cut glare.</div>
+      </div>
+
+      <div class="light-card" onclick="toggleLight(this)">
+        <div class="light-card-icon">🌤</div>
+        <div class="light-card-name">Overcast / Cloudy</div>
+        <div class="light-card-settings">ISO 200–400<br>f/4–f/8<br>1/125–1/250</div>
+        <div class="light-detail">Underrated! The clouds act as a giant softbox. Ideal for portraits — even, flattering light with no harsh shadows. Colors are saturated. Great for street and nature too.</div>
+      </div>
+
+      <div class="light-card" onclick="toggleLight(this)">
+        <div class="light-card-icon">🌇</div>
+        <div class="light-card-name">Golden Hour</div>
+        <div class="light-card-settings">ISO 200–800<br>f/2.8–f/5.6<br>1/125–1/500</div>
+        <div class="light-detail">Prioritize getting there early. Light changes fast — have your composition ready. Use spot metering on the sky to preserve color. For silhouettes: underexpose by 1–2 stops. WB: Daylight or Cloudy for extra warmth.</div>
+      </div>
+
+      <div class="light-card" onclick="toggleLight(this)">
+        <div class="light-card-icon">🌃</div>
+        <div class="light-card-name">Night / Low Light</div>
+        <div class="light-card-settings">ISO 1600–6400<br>f/1.8–f/2.8<br>1/30–1/125</div>
+        <div class="light-detail">Use the widest aperture you have. Raise ISO until shutter speed is safe to handhold (or use a tripod). Cityscape at night: tripod + ISO 100 + f/8 + 10–30 second exposure. Enable in-body stabilization.</div>
+      </div>
+
+      <div class="light-card" onclick="toggleLight(this)">
+        <div class="light-card-icon">🏠</div>
+        <div class="light-card-name">Indoor / Window Light</div>
+        <div class="light-card-settings">ISO 400–1600<br>f/1.8–f/2.8<br>1/60–1/200</div>
+        <div class="light-detail">Position your subject facing the window (not beside it for flat light, not behind it for silhouettes — unless intentional). WB: Daylight or Custom. Avoid mixing daylight and artificial light if possible.</div>
+      </div>
+
+      <div class="light-card" onclick="toggleLight(this)">
+        <div class="light-card-icon">⛈</div>
+        <div class="light-card-name">Backlight / Contre-jour</div>
+        <div class="light-card-settings">Spot meter on face<br>f/2.8–f/4<br>+1 to +2 EC</div>
+        <div class="light-detail">Expose for the subject, not the background. Use spot metering on the face and add +1–2 stops exposure comp. Or use fill flash to balance. Creates beautiful rim lighting and dreamy backgrounds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE: COMPOSITION ============================= -->
+<div class="page" id="page-composition">
+  <div class="section-title" style="color: var(--accent)">COMPOSITION</div>
+  <div class="section-subtitle">RULES · GUIDES · WHEN TO BREAK THEM</div>
+
+  <div class="highlight highlight-orange">
+    <strong>Important:</strong> Composition rules are starting points, not laws. Learn them so you can apply them intentionally — and break them intentionally when the image calls for it.
+  </div>
+
+  <div class="card">
+    <div class="card-title">⊞ Rule of Thirds</div>
+    <p>Divide your frame into a 3×3 grid. Place key subjects or horizon lines on the lines or at the intersections (power points), not dead center.</p>
+
+    <div class="rot-grid" style="margin: 16px auto; background: var(--bg);">
+      <div class="rot-cell"></div>
+      <div class="rot-cell"></div>
+      <div class="rot-cell"></div>
+      <div class="rot-cell"></div>
+      <div class="rot-cell" style="background: rgba(244,166,35,0.03);"></div>
+      <div class="rot-cell"></div>
+      <div class="rot-cell intersect"></div>
+      <div class="rot-cell"></div>
+      <div class="rot-cell intersect"></div>
+    </div>
+    <p style="text-align:center; font-size:12px; color:var(--muted); font-style:italic; margin-top:4px;">Place subject at ✦ intersections for visual interest</p>
+
+    <div class="highlight highlight-blue" style="margin-top:14px">
+      <strong>When to break it:</strong> Dead center works beautifully for symmetry, reflections, minimalist images, and confrontational portraits. Centering creates calm, stability, and directness.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent3)">→ Leading Lines</div>
+    <p>Roads, rivers, fences, rails, corridors, shadows — any line that leads the eye toward your subject or through the frame. Enter from a corner or edge. The strongest lead lines guide to the main subject.</p>
+    <div class="tag tag-blue">Converging lines → depth</div>
+    <div class="tag tag-blue">Diagonal lines → energy/tension</div>
+    <div class="tag tag-blue">Curved lines → elegance/flow</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent4)">◯ Framing</div>
+    <p>Use elements in the scene to create a natural frame around your subject: doorways, windows, arches, overhanging branches, tunnels. Directs attention, adds depth, creates context.</p>
+    <div class="highlight highlight-green">
+      <strong>Tip:</strong> The frame doesn't need to be in focus. A blurry foreground frame (using shallow depth of field) can be very effective at isolating the subject.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent2)">↔ Negative Space</div>
+    <p>Empty space around your subject. Counterintuitive but powerful — more space creates more visual weight and impact for the subject. Great for minimalist work, sky-heavy landscapes, and mood shots.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔢 The Golden Ratio / Fibonacci Spiral</div>
+    <p>A more refined version of rule of thirds. The spiral guides the eye through the image in a natural path. Place your key subject at the center of the spiral. Used by master painters — works the same in photography.</p>
+    <p><em>In practice: very similar to rule of thirds but favors more extreme placement. Don't overthink it in the field — rule of thirds is a practical approximation.</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent3)">📐 Lines & Horizon</div>
+    <table>
+      <tr><th>Element</th><th>Guideline</th></tr>
+      <tr><td>Horizon line</td><td>Don't split frame in half. Put it on top or bottom third based on whether sky or ground is more interesting.</td></tr>
+      <tr><td>Tilted horizon</td><td>Only works intentionally and dramatically (Dutch angle). Even 1° off looks like a mistake.</td></tr>
+      <tr><td>Vertical lines</td><td>Keep buildings truly vertical unless shooting from an extreme angle intentionally.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent)">🎯 Simplify</div>
+    <p>The single most powerful composition tool: ask yourself <strong style="color:var(--accent)">"what can I remove?"</strong> Get closer to eliminate distracting backgrounds. Change angle to remove clutter. Use shallow depth of field to blur background. A simple image with one clear subject almost always beats a complex one.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--accent4)">↕ Orientation & Perspective</div>
+    <table>
+      <tr><th>Try this</th><th>Effect</th></tr>
+      <tr><td>Get lower than the subject</td><td>Empowering, heroic, exaggerates scale</td></tr>
+      <tr><td>Shoot from above (birds-eye)</td><td>Context, patterns, flatlay style</td></tr>
+      <tr><td>Eye-level for portraits</td><td>Natural, connection, equality</td></tr>
+      <tr><td>Shoot through foreground</td><td>Depth, context, mystery</td></tr>
+      <tr><td>Move laterally (not just zoom)</td><td>Changes relationship between elements</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================= PAGE: FIELD ============================= -->
+<div class="page" id="page-field">
+  <div class="section-title" style="color: var(--accent)">IN THE FIELD</div>
+  <div class="section-subtitle">REAL-TIME ADJUSTMENTS · DECISION TREES · WORKFLOW</div>
+
+  <!-- DECISION TREE -->
+  <div class="card">
+    <div class="card-title">🌿 Shot not working? Run the Diagnostic</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300">Tap through the questions to find your fix.</p>
+
+    <div id="dt-container">
+      <div class="dt-node question">
+        <div class="dt-label">PROBLEM</div>
+        <div class="dt-text">What's wrong with the shot?</div>
+        <div class="dt-options">
+          <button class="dt-opt-btn" onclick="showDTResult('too-dark')">Too dark</button>
+          <button class="dt-opt-btn" onclick="showDTResult('too-bright')">Too bright</button>
+          <button class="dt-opt-btn" onclick="showDTResult('blurry')">Blurry</button>
+          <button class="dt-opt-btn" onclick="showDTResult('wrong-focus')">Wrong thing in focus</button>
+          <button class="dt-opt-btn" onclick="showDTResult('grainy')">Grainy / noisy</button>
+          <button class="dt-opt-btn" onclick="showDTResult('bg-distracting')">Background distracting</button>
+          <button class="dt-opt-btn" onclick="showDTResult('boring')">Composition boring</button>
+        </div>
+      </div>
+
+      <div class="dt-result" id="dt-too-dark">
+        <h4>FIX: TOO DARK</h4>
+        <p>1. Open aperture wider (lower f-number, e.g. f/4 → f/2)</p>
+        <p>2. Slow shutter speed (e.g. 1/500 → 1/125) — watch for motion blur</p>
+        <p>3. Raise ISO (try doubling: 400 → 800)</p>
+        <p>4. In semi-auto modes: dial +0.7 to +2 exposure compensation</p>
+        <p>5. If in bright scene with subject in shadow: use fill flash or reflector</p>
+      </div>
+      <div class="dt-result" id="dt-too-bright">
+        <h4>FIX: TOO BRIGHT</h4>
+        <p>1. Close aperture (higher f-number, e.g. f/2 → f/8)</p>
+        <p>2. Speed up shutter (e.g. 1/125 → 1/500)</p>
+        <p>3. Lower ISO to minimum (100 or 64)</p>
+        <p>4. In semi-auto: dial -0.7 to -2 exposure compensation</p>
+        <p>5. Add ND filter if you can't close down further</p>
+      </div>
+      <div class="dt-result" id="dt-blurry">
+        <h4>FIX: BLURRY</h4>
+        <p><strong>Is the subject moving?</strong> → Speed up shutter (1/500+ for fast action, 1/1000 for sports/birds)</p>
+        <p><strong>Is everything blurry (camera shake)?</strong> → Speed up shutter, enable image stabilization, brace against a wall, or use a tripod</p>
+        <p><strong>Is it the focus that's wrong (one thing sharp, wrong thing)?</strong> → See "Wrong thing in focus" below</p>
+        <p><strong>Handholding check:</strong> Shutter speed must be at least 1/(focal length). E.g. 200mm lens = 1/200 minimum.</p>
+      </div>
+      <div class="dt-result" id="dt-wrong-focus">
+        <h4>FIX: WRONG THING IN FOCUS</h4>
+        <p>1. Switch to single-point AF (not zone or auto)</p>
+        <p>2. Manually move the AF point over your intended subject</p>
+        <p>3. Alternatively: aim at subject, half-press to lock focus, recompose, shoot</p>
+        <p>4. For shallow depth of field (f/1.8-f/2.8): your focal plane is very thin — make sure you're not moving after locking focus</p>
+        <p>5. Use back-button focus (BBF) to decouple focus from shutter</p>
+      </div>
+      <div class="dt-result" id="dt-grainy">
+        <h4>FIX: TOO MUCH GRAIN / NOISE</h4>
+        <p>1. Lower the ISO — this is the direct cause</p>
+        <p>2. To compensate for lower ISO: open aperture wider and/or slow shutter speed</p>
+        <p>3. If you can't slow shutter (subject is moving): accept some noise, or add artificial light</p>
+        <p>4. Use a tripod to allow longer shutter speeds at lower ISO</p>
+        <p>5. In post-processing: noise reduction in Lightroom/Camera Raw works well at ISO 3200+</p>
+      </div>
+      <div class="dt-result" id="dt-bg-distracting">
+        <h4>FIX: DISTRACTING BACKGROUND</h4>
+        <p>1. Open aperture wider (f/1.8, f/2, f/2.8) to blur background more</p>
+        <p>2. Move subject farther from background</p>
+        <p>3. Move yourself to change what's behind the subject</p>
+        <p>4. Get closer to subject (increases blur)</p>
+        <p>5. Use longer focal length (85mm, 135mm, 200mm) — compresses background blur more</p>
+        <p>6. Change angle to put sky or clean wall behind subject</p>
+      </div>
+      <div class="dt-result" id="dt-boring">
+        <h4>FIX: BORING COMPOSITION</h4>
+        <p>1. Get much closer — fill the frame with your subject</p>
+        <p>2. Get much lower — shoot from ground level</p>
+        <p>3. Find a leading line to direct into your subject</p>
+        <p>4. Move subject off center (rule of thirds)</p>
+        <p>5. Look for a frame within the frame (doorway, arch, gap)</p>
+        <p>6. Wait for something to happen in the foreground or background</p>
+        <p>7. Change orientation: portrait vs landscape</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUAL MODE WORKFLOW -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent3)">📋 Manual Mode: Step-by-Step Workflow</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Set your creative intention</div>
+          <div class="step-body">Do you want: motion frozen or blurred? Subject isolated (shallow DOF) or everything sharp (deep DOF)? This determines which setting drives your choices.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Set Aperture first</div>
+          <div class="step-body">Portrait / isolation? Start at f/1.8–f/2.8. Landscape / architecture? Start at f/8–f/11. Product / group? f/5.6–f/8.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Set Shutter Speed second</div>
+          <div class="step-body">Freeze action? 1/500+. Handheld safe? 1/(focal length). Creative blur? Go slow on a tripod. Check motion blur isn't happening when you don't want it.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Set ISO last</div>
+          <div class="step-body">Start at ISO 100. Adjust until the exposure meter in your viewfinder reads correct (centered). Aim to keep it as low as possible. Accept grain over a bad exposure.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Check & refine</div>
+          <div class="step-body">Take a test shot. Check histogram (not just screen). Too dark → open aperture or raise ISO. Too bright → close aperture or raise shutter. Adjust in small increments.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <div class="step-title">Shoot in bursts, review critically</div>
+          <div class="step-body">For anything fast-moving, use burst mode. Review at 100% zoom (not thumbnail) to check sharpness. Delete as you go to save space.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK SCENARIO TABLE -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent)">⚡ Common Scenario Settings</div>
+    <table>
+      <tr><th>Scenario</th><th>Aperture</th><th>Shutter</th><th>ISO</th><th>Mode</th></tr>
+      <tr><td>Portrait in shade</td><td class="mono">f/2–f/2.8</td><td class="mono">1/200</td><td class="mono">400</td><td class="mono">Av</td></tr>
+      <tr><td>Landscape, sunny</td><td class="mono">f/8–f/11</td><td class="mono">1/250</td><td class="mono">100</td><td class="mono">Av</td></tr>
+      <tr><td>Sports / action</td><td class="mono">f/2.8–f/4</td><td class="mono">1/1000+</td><td class="mono">800–3200</td><td class="mono">Tv</td></tr>
+      <tr><td>Street photography</td><td class="mono">f/5.6–f/8</td><td class="mono">1/250</td><td class="mono">400–800</td><td class="mono">Av/P</td></tr>
+      <tr><td>Night portrait</td><td class="mono">f/1.8–f/2</td><td class="mono">1/60</td><td class="mono">1600–3200</td><td class="mono">M</td></tr>
+      <tr><td>Milky Way</td><td class="mono">f/2.8</td><td class="mono">15–25"</td><td class="mono">3200–6400</td><td class="mono">M</td></tr>
+      <tr><td>Waterfall (silk)</td><td class="mono">f/11–f/16</td><td class="mono">1/4–2"</td><td class="mono">100</td><td class="mono">M + tripod</td></tr>
+      <tr><td>Indoor event</td><td class="mono">f/2–f/2.8</td><td class="mono">1/100</td><td class="mono">1600–6400</td><td class="mono">Av</td></tr>
+      <tr><td>Wildlife</td><td class="mono">f/4–f/5.6</td><td class="mono">1/800+</td><td class="mono">400–1600</td><td class="mono">Tv</td></tr>
+      <tr><td>Macro / product</td><td class="mono">f/8–f/16</td><td class="mono">1/125+</td><td class="mono">100</td><td class="mono">M + tripod</td></tr>
+    </table>
+  </div>
+
+  <!-- LENS GUIDE -->
+  <div class="card">
+    <div class="card-title" style="color:var(--accent4)">🔭 Focal Length Guide</div>
+    <table>
+      <tr><th>Focal Length</th><th>Category</th><th>Best for</th></tr>
+      <tr><td class="mono">10–18mm</td><td>Ultra-wide</td><td>Architecture interiors, astrophotography, dramatic landscapes</td></tr>
+      <tr><td class="mono">18–35mm</td><td>Wide</td><td>Landscapes, environmental portraits, street, real estate</td></tr>
+      <tr><td class="mono">35–50mm</td><td>Standard</td><td>Street, documentary, everyday. Closest to human eye perspective.</td></tr>
+      <tr><td class="mono">50–85mm</td><td>Portrait</td><td>Portraits, food, products. Flattering compression, minimal distortion.</td></tr>
+      <tr><td class="mono">85–135mm</td><td>Short tele</td><td>Classic portrait focal length. Beautiful compression and bokeh.</td></tr>
+      <tr><td class="mono">135–300mm</td><td>Telephoto</td><td>Wildlife, sports, compressed street, candid portraits from distance</td></tr>
+      <tr><td class="mono">300–600mm+</td><td>Super tele</td><td>Birds, fast sports, distant wildlife, aviation</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================= PAGE: CALCULATORS ============================= -->
+<div class="page" id="page-calc">
+  <div class="section-title" style="color: var(--accent)">CALCULATORS</div>
+  <div class="section-subtitle">DEPTH OF FIELD · EXPOSURE · HYPERFOCAL · RECIPROCAL</div>
+
+  <!-- EXPOSURE CALCULATOR -->
+  <div class="calc-box">
+    <div class="calc-title">⬛ Equivalent Exposure Calculator</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300">Find a new exposure combo with the same brightness when you change one setting. E.g. you want to open your aperture — what shutter speed do you need?</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Current Aperture</label>
+        <select id="exp-ap1">
+          <option>f/1.4</option><option>f/1.8</option><option>f/2</option><option>f/2.8</option>
+          <option>f/4</option><option selected>f/5.6</option><option>f/8</option><option>f/11</option>
+          <option>f/16</option><option>f/22</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>New Aperture</label>
+        <select id="exp-ap2">
+          <option>f/1.4</option><option>f/1.8</option><option selected>f/2</option><option>f/2.8</option>
+          <option>f/4</option><option>f/5.6</option><option>f/8</option><option>f/11</option>
+          <option>f/16</option><option>f/22</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Current Shutter Speed</label>
+        <select id="exp-ss1">
+          <option value="30">30"</option><option value="15">15"</option><option value="8">8"</option>
+          <option value="4">4"</option><option value="2">2"</option><option value="1">1"</option>
+          <option value="0.5">1/2</option><option value="0.25">1/4</option><option value="0.125">1/8</option>
+          <option value="0.0625">1/15</option><option value="0.033">1/30</option><option value="0.016">1/60</option>
+          <option value="0.008">1/125</option><option selected value="0.004">1/250</option>
+          <option value="0.002">1/500</option><option value="0.001">1/1000</option>
+          <option value="0.0005">1/2000</option><option value="0.00025">1/4000</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Current ISO</label>
+        <select id="exp-iso1">
+          <option value="50">50</option><option value="64">64</option><option selected value="100">100</option>
+          <option value="200">200</option><option value="400">400</option><option value="800">800</option>
+          <option value="1600">1600</option><option value="3200">3200</option><option value="6400">6400</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>New ISO (optional change)</label>
+        <select id="exp-iso2">
+          <option value="50">50</option><option value="64">64</option><option selected value="100">100</option>
+          <option value="200">200</option><option value="400">400</option><option value="800">800</option>
+          <option value="1600">1600</option><option value="3200">3200</option><option value="6400">6400</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcExposure()">CALCULATE NEW SHUTTER SPEED</button>
+    <div class="result-box" id="exp-result">
+      <div class="result-value" id="exp-result-val">—</div>
+      <div class="result-note" id="exp-result-note">New shutter speed for equivalent exposure</div>
+    </div>
+  </div>
+
+  <!-- DEPTH OF FIELD -->
+  <div class="calc-box">
+    <div class="calc-title">🔭 Depth of Field Estimator</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300">Estimate how much of your scene will be in focus.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Aperture</label>
+        <select id="dof-ap">
+          <option value="1.4">f/1.4</option><option value="1.8">f/1.8</option>
+          <option value="2">f/2</option><option value="2.8">f/2.8</option>
+          <option value="4" selected>f/4</option><option value="5.6">f/5.6</option>
+          <option value="8">f/8</option><option value="11">f/11</option><option value="16">f/16</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Focal Length (mm)</label>
+        <select id="dof-fl">
+          <option value="16">16mm</option><option value="24">24mm</option><option value="35">35mm</option>
+          <option value="50" selected>50mm</option><option value="85">85mm</option>
+          <option value="135">135mm</option><option value="200">200mm</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Distance to Subject (m)</label>
+        <input type="number" id="dof-dist" value="3" min="0.1" max="100" step="0.5">
+      </div>
+      <div class="form-group">
+        <label>Sensor Format</label>
+        <select id="dof-sensor">
+          <option value="1">Full Frame</option>
+          <option value="1.5" selected>APS-C (Nikon/Sony)</option>
+          <option value="1.6">APS-C (Canon)</option>
+          <option value="2">Micro Four Thirds</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcDOF()">CALCULATE DEPTH OF FIELD</button>
+    <div class="result-box" id="dof-result">
+      <div class="result-value" id="dof-result-val">—</div>
+      <div class="result-note" id="dof-result-note">—</div>
+      <div style="margin-top:8px; font-size:12px; color:var(--muted); font-family:var(--font-mono);" id="dof-result-extra">—</div>
+    </div>
+  </div>
+
+  <!-- HANDHOLD CALCULATOR -->
+  <div class="calc-box">
+    <div class="calc-title">📸 Min. Handheld Shutter Speed</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300">The minimum shutter speed to get a sharp image when handholding your camera.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Focal Length (mm)</label>
+        <input type="number" id="hh-fl" value="50" min="8" max="800">
+      </div>
+      <div class="form-group">
+        <label>Crop Factor</label>
+        <select id="hh-crop">
+          <option value="1">Full Frame (1x)</option>
+          <option value="1.5" selected>APS-C (1.5x)</option>
+          <option value="1.6">APS-C Canon (1.6x)</option>
+          <option value="2">MFT (2x)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Image Stabilization</label>
+        <select id="hh-ibis">
+          <option value="0">None</option>
+          <option value="2">Lens IS (2 stops)</option>
+          <option value="3">Lens IS (3 stops)</option>
+          <option value="5" selected>IBIS / Dual IS (5 stops)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcHandhold()">CALCULATE</button>
+    <div class="result-box" id="hh-result">
+      <div class="result-value" id="hh-result-val">—</div>
+      <div class="result-note" id="hh-result-note">—</div>
+    </div>
+  </div>
+
+  <!-- MILKY WAY 500 RULE -->
+  <div class="calc-box">
+    <div class="calc-title">🌌 Night Sky: 500 Rule</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300">Maximum shutter speed before stars become streaks (due to Earth's rotation).</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Focal Length (mm)</label>
+        <input type="number" id="mw-fl" value="24" min="8" max="200">
+      </div>
+      <div class="form-group">
+        <label>Sensor Crop Factor</label>
+        <select id="mw-crop">
+          <option value="1">Full Frame (1x)</option>
+          <option value="1.5" selected>APS-C (1.5x)</option>
+          <option value="2">MFT (2x)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcMilkyWay()">CALCULATE MAX EXPOSURE</button>
+    <div class="result-box" id="mw-result">
+      <div class="result-value" id="mw-result-val">—</div>
+      <div class="result-note" id="mw-result-note">—</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE: CHEAT SHEETS ============================= -->
+<div class="page" id="page-cheatsheet">
+  <div class="section-title" style="color: var(--accent)">CHEAT SHEETS</div>
+  <div class="section-subtitle">QUICK REFERENCE · PRINT-READY</div>
+
+  <div class="chip-grid" id="cs-chips">
+    <div class="chip active" onclick="filterCS('all',this)">All</div>
+    <div class="chip" onclick="filterCS('exposure',this)">Exposure</div>
+    <div class="chip" onclick="filterCS('focus',this)">Focus</div>
+    <div class="chip" onclick="filterCS('lens',this)">Lenses</div>
+    <div class="chip" onclick="filterCS('light',this)">Light</div>
+  </div>
+
+  <div class="card cs-item" data-cat="exposure">
+    <div class="card-title">F-STOP SEQUENCE</div>
+    <p style="font-size:13px; font-weight:300; margin-bottom:10px">Each step = 1 stop of light (doubles or halves the amount). Memorize this sequence.</p>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <span class="tag tag-orange">f/1</span><span class="tag tag-orange">f/1.4</span><span class="tag tag-orange">f/2</span>
+      <span class="tag tag-orange">f/2.8</span><span class="tag tag-orange">f/4</span><span class="tag tag-orange">f/5.6</span>
+      <span class="tag tag-orange">f/8</span><span class="tag tag-orange">f/11</span><span class="tag tag-orange">f/16</span>
+      <span class="tag tag-orange">f/22</span>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:8px; font-weight:300">⬅ wider (more light) · smaller number · blurrier background · narrow (less light) ➡</p>
+  </div>
+
+  <div class="card cs-item" data-cat="exposure">
+    <div class="card-title" style="color:var(--accent3)">SHUTTER SPEED SEQUENCE (FULL STOPS)</div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <span class="tag tag-blue">30"</span><span class="tag tag-blue">15"</span><span class="tag tag-blue">8"</span>
+      <span class="tag tag-blue">4"</span><span class="tag tag-blue">2"</span><span class="tag tag-blue">1"</span>
+      <span class="tag tag-blue">1/2</span><span class="tag tag-blue">1/4</span><span class="tag tag-blue">1/8</span>
+      <span class="tag tag-blue">1/15</span><span class="tag tag-blue">1/30</span><span class="tag tag-blue">1/60</span>
+      <span class="tag tag-blue">1/125</span><span class="tag tag-blue">1/250</span><span class="tag tag-blue">1/500</span>
+      <span class="tag tag-blue">1/1000</span><span class="tag tag-blue">1/2000</span><span class="tag tag-blue">1/4000</span><span class="tag tag-blue">1/8000</span>
+    </div>
+  </div>
+
+  <div class="card cs-item" data-cat="exposure">
+    <div class="card-title" style="color:var(--accent4)">ISO SEQUENCE</div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <span class="tag tag-green">50</span><span class="tag tag-green">100</span><span class="tag tag-green">200</span>
+      <span class="tag tag-green">400</span><span class="tag tag-green">800</span><span class="tag tag-green">1600</span>
+      <span class="tag tag-green">3200</span><span class="tag tag-green">6400</span><span class="tag tag-green">12800</span><span class="tag tag-green">25600</span>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:8px; font-weight:300">Each step = 1 stop. Doubling ISO = +1 stop brightness = more noise.</p>
+  </div>
+
+  <div class="card cs-item" data-cat="exposure">
+    <div class="card-title">STOPS OF LIGHT — QUICK MATH</div>
+    <table>
+      <tr><th>Change</th><th>Effect</th></tr>
+      <tr><td>Open aperture 1 stop (e.g. f/4 → f/2.8)</td><td>+1 stop (2× more light)</td></tr>
+      <tr><td>Double shutter speed (e.g. 1/250 → 1/500)</td><td>-1 stop (½ the light)</td></tr>
+      <tr><td>Double ISO (e.g. 400 → 800)</td><td>+1 stop (2× brightness)</td></tr>
+    </table>
+  </div>
+
+  <div class="card cs-item" data-cat="focus">
+    <div class="card-title" style="color:var(--accent3)">AUTOFOCUS MODE GUIDE</div>
+    <table>
+      <tr><th>Subject</th><th>AF Mode</th><th>AF Area</th></tr>
+      <tr><td>Still subject</td><td class="mono">AF-S / One-Shot</td><td>Single point</td></tr>
+      <tr><td>Moving subject</td><td class="mono">AF-C / AI Servo</td><td>Zone / tracking</td></tr>
+      <tr><td>Portraits</td><td class="mono">AF-C + Eye-AF</td><td>Wide / auto</td></tr>
+      <tr><td>Macro</td><td class="mono">MF</td><td>—</td></tr>
+      <tr><td>Night / dark</td><td class="mono">MF or center AF</td><td>Single center</td></tr>
+      <tr><td>Through glass/fence</td><td class="mono">MF</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="card cs-item" data-cat="light">
+    <div class="card-title" style="color:var(--accent)">GOLDEN HOUR TIMING</div>
+    <p style="font-size:13px; font-weight:300;">Golden hour = ~60 min after sunrise and ~60 min before sunset. Blue hour = ~30 min before sunrise and ~30 min after sunset.</p>
+    <div class="highlight highlight-orange" style="margin-top:12px">
+      <strong>Apps to use:</strong> PhotoPills, The Photographer's Ephemeris, or Sun Surveyor. Show sun position, golden hour timing, and Milky Way for any location and date.
+    </div>
+  </div>
+
+  <div class="card cs-item" data-cat="lens">
+    <div class="card-title" style="color:var(--accent4)">FOCAL LENGTH → SUBJECT MATCH</div>
+    <table>
+      <tr><th>Genre</th><th>Recommended FL</th></tr>
+      <tr><td>Travel / one lens</td><td class="mono">24–70mm or 35mm prime</td></tr>
+      <tr><td>Street photography</td><td class="mono">28mm, 35mm, 50mm</td></tr>
+      <tr><td>Portrait headshots</td><td class="mono">85mm, 100mm</td></tr>
+      <tr><td>Full body portraits</td><td class="mono">50mm, 85mm</td></tr>
+      <tr><td>Wedding / events</td><td class="mono">35mm + 85mm duo</td></tr>
+      <tr><td>Landscape</td><td class="mono">16–35mm</td></tr>
+      <tr><td>Wildlife</td><td class="mono">100–500mm, 150–600mm</td></tr>
+      <tr><td>Sports</td><td class="mono">70–200mm, 300mm+</td></tr>
+      <tr><td>Macro</td><td class="mono">90–105mm macro</td></tr>
+      <tr><td>Astro / milky way</td><td class="mono">14–24mm f/1.8–f/2.8</td></tr>
+    </table>
+  </div>
+
+  <div class="card cs-item" data-cat="exposure focus light lens">
+    <div class="card-title" style="color:var(--accent2)">🚨 FIELD CHECKLIST — Before You Shoot</div>
+    <div class="steps" style="counter-reset: steps;">
+      <div class="step" style="counter-increment: none;">
+        <div class="step-num" style="background:var(--accent2); font-size:18px;">✓</div>
+        <div class="step-content"><div class="step-title">Memory card & battery</div><div class="step-body">Check you have a card inserted and battery charged. Sounds obvious. Happens to everyone.</div></div>
+      </div>
+      <div class="step" style="counter-increment: none;">
+        <div class="step-num" style="background:var(--accent2); font-size:18px;">✓</div>
+        <div class="step-content"><div class="step-title">RAW or JPEG?</div><div class="step-body">Set to RAW (or RAW+JPEG) for maximum editing flexibility. JPEG only if you need speed and space.</div></div>
+      </div>
+      <div class="step" style="counter-increment: none;">
+        <div class="step-num" style="background:var(--accent2); font-size:18px;">✓</div>
+        <div class="step-content"><div class="step-title">Image stabilization ON</div><div class="step-body">Enable in-body and/or lens IS, especially if handholding in low light.</div></div>
+      </div>
+      <div class="step" style="counter-increment: none;">
+        <div class="step-num" style="background:var(--accent2); font-size:18px;">✓</div>
+        <div class="step-content"><div class="step-title">White balance set</div><div class="step-body">AWB works in most cases. Set manually for consistent color across a shoot.</div></div>
+      </div>
+      <div class="step" style="counter-increment: none;">
+        <div class="step-num" style="background:var(--accent2); font-size:18px;">✓</div>
+        <div class="step-content"><div class="step-title">Drive mode</div><div class="step-body">Single shot for portraits/still, burst for action, self-timer+tripod for long exposures.</div></div>
+      </div>
+      <div class="step" style="counter-increment: none;">
+        <div class="step-num" style="background:var(--accent2); font-size:18px;">✓</div>
+        <div class="step-content"><div class="step-title">Lens cap off</div><div class="step-body">Also obvious. Also happens.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE: GLOSSARY ============================= -->
+<div class="page" id="page-glossary">
+  <div class="section-title" style="color: var(--accent)">GLOSSARY</div>
+  <div class="section-subtitle">TERMS & DEFINITIONS · SEARCHABLE</div>
+
+  <div class="search-wrap glossary-search">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" type="text" placeholder="Search terms..." oninput="filterGlossary(this.value)">
+  </div>
+
+  <div id="glossary-list">
+    <div class="glossary-item"><div class="glossary-term">Aperture</div><div class="glossary-def">The opening in the lens through which light passes. Measured in f-stops (f/1.4, f/2.8, etc.). Controls depth of field and exposure. Larger opening = smaller f-number.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Bokeh</div><div class="glossary-def">The aesthetic quality of the out-of-focus blur in a photograph. Comes from the Japanese "boke" (暈け). Typically refers to pleasingly circular, soft blur from wide apertures.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Chromatic Aberration (CA)</div><div class="glossary-def">Color fringing at high-contrast edges caused by a lens failing to focus all wavelengths at the same point. More common in wide apertures and budget lenses. Correctable in post-processing.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Crop Factor</div><div class="glossary-def">The ratio of a full-frame sensor to a smaller sensor. An APS-C sensor has a 1.5x (Nikon/Sony) or 1.6x (Canon) crop factor. A 50mm lens on APS-C behaves like a 75–80mm on full frame.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Depth of Field (DOF)</div><div class="glossary-def">The range of distance in a scene that appears acceptably sharp. Shallow DOF = narrow focused area. Deep DOF = most of the scene in focus. Controlled by aperture, focal length, and distance.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Dynamic Range</div><div class="glossary-def">The range of light values a sensor can capture — from the darkest shadow to the brightest highlight — without losing detail. Higher dynamic range sensors handle high-contrast scenes better.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Exposure Compensation</div><div class="glossary-def">A setting (+/-) that overrides the camera's metering to intentionally over or underexpose. Used in semi-automatic modes (Av, Tv, P). Positive = brighter, negative = darker.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Exposure Triangle</div><div class="glossary-def">The relationship between aperture, shutter speed, and ISO — the three variables that control exposure. Changing one requires adjusting the others to maintain the same brightness.</div></div>
+    <div class="glossary-item"><div class="glossary-term">f-stop</div><div class="glossary-def">The unit expressing aperture size. f-number = focal length ÷ aperture diameter. Counterintuitively, larger numbers mean smaller openings. Each stop halves or doubles the light.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Fill Flash</div><div class="glossary-def">Using flash in bright conditions to fill in harsh shadows, particularly on faces in backlit situations. Usually set to -1 to -2 EV to look natural rather than flash-lit.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Focal Length</div><div class="glossary-def">The distance (in mm) between the optical center of the lens and the sensor when focused at infinity. Determines angle of view. Shorter = wider. Longer = more telephoto/magnification.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Golden Hour</div><div class="glossary-def">The period shortly after sunrise and before sunset when sunlight is warm, soft, and directional. Approximately 30–60 minutes at each end of the day. Highly prized for photography.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Histogram</div><div class="glossary-def">A graph showing the distribution of pixel brightness in an image. Left = shadows, right = highlights. Clipping at either edge means lost detail. Used to judge exposure accuracy.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Hyperfocal Distance</div><div class="glossary-def">The closest focus distance at which everything from half that distance to infinity is acceptably sharp. Maximizes depth of field for landscape and street photography.</div></div>
+    <div class="glossary-item"><div class="glossary-term">ISO</div><div class="glossary-def">Measures the sensor's sensitivity to light. Higher ISO = brighter image = more digital noise. Based on the old film speed standard. ISO 100 is "native" sensitivity for most cameras.</div></div>
+    <div class="glossary-item"><div class="glossary-term">JPEG / JPG</div><div class="glossary-def">Compressed image format processed in-camera. Smaller files, ready to share immediately, but less editing flexibility than RAW. Some quality is lost when compressing.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Lens Flare</div><div class="glossary-def">Artifacts (streaks, halos, polygons) caused by light hitting the lens elements directly. Can be a problem or used creatively. Reduced by lens hoods and modern lens coatings.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Metering</div><div class="glossary-def">The camera's system for measuring the brightness of a scene to calculate correct exposure. Modes include evaluative/matrix, center-weighted, and spot metering.</div></div>
+    <div class="glossary-item"><div class="glossary-term">ND Filter</div><div class="glossary-def">Neutral Density filter. Reduces the amount of light entering the lens without affecting color. Used to achieve slower shutter speeds in bright light (for waterfalls, motion blur) or wider apertures in daylight.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Noise</div><div class="glossary-def">Random variation in pixel brightness and color in images, particularly at high ISO. Appears as grain or speckles. Two types: luminance (grain-like) and chroma (colored speckles).</div></div>
+    <div class="glossary-item"><div class="glossary-term">Prime Lens</div><div class="glossary-def">A lens with a fixed (non-zoom) focal length. Generally sharper, faster (wider max aperture), and lighter than zoom lenses at the same price point. Requires you to "zoom with your feet."</div></div>
+    <div class="glossary-item"><div class="glossary-term">RAW</div><div class="glossary-def">Uncompressed image file containing all sensor data. Requires post-processing. Allows non-destructive adjustments to white balance, exposure, color, and more without quality loss.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Rule of Thirds</div><div class="glossary-def">Compositional guideline that divides the frame into a 3×3 grid. Placing subjects at the intersections or along the lines creates more dynamic, visually interesting compositions than centering.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Shutter Speed</div><div class="glossary-def">The duration the camera's shutter remains open. Measured in seconds or fractions (e.g., 1/500s). Longer = more light, more motion blur. Shorter = less light, freezes motion.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Stop (of light)</div><div class="glossary-def">A unit representing a doubling or halving of light. +1 stop = 2× more light. -1 stop = ½ as much light. Each full f-stop, shutter stop, or ISO step = 1 stop of exposure change.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Telephoto</div><div class="glossary-def">A lens with a long focal length (typically 85mm+). Magnifies distant subjects, compresses apparent depth (making background appear closer to subject), and produces shallow DOF.</div></div>
+    <div class="glossary-item"><div class="glossary-term">Vignetting</div><div class="glossary-def">Darkening of the corners and edges of an image. Can be a lens aberration (optical vignetting) or applied intentionally in post-processing to draw the eye to the center of the frame.</div></div>
+    <div class="glossary-item"><div class="glossary-term">White Balance (WB)</div><div class="glossary-def">Camera setting that tells the sensor what "true white" looks like in the current lighting conditions. Corrects for the color temperature of light sources. Can be set manually or automatically (AWB).</div></div>
+    <div class="glossary-item"><div class="glossary-term">Zoom Lens</div><div class="glossary-def">A lens with a variable focal length (e.g., 24–70mm). Convenient and versatile, but generally slower (narrower max aperture) and slightly lower optical quality than primes at the same price.</div></div>
+  </div>
+</div>
+
+<!-- ============================= PAGE: MASTERY ============================= -->
+<div class="page" id="page-mastery">
+  <div class="section-title" style="color: var(--accent)">MASTERY</div>
+  <div class="section-subtitle">MANUAL MODE · FOCUS · DIFFICULT LIGHT · COMPOSITION RULES</div>
+
+  <div class="highlight highlight-orange" style="margin-bottom:20px;">
+    <strong>How to use this section:</strong> Each topic shows a quick summary first. Tap any card or section to expand the full detail. Built for one thumb in the field.
+  </div>
+
+  <!-- MASTERY SECTION TABS -->
+  <div class="msec-tabs">
+    <button class="msec-tab active" onclick="showMsec('manual',this)">Manual Mode</button>
+    <button class="msec-tab" onclick="showMsec('focus',this)">Tricky Focus</button>
+    <button class="msec-tab" onclick="showMsec('hardlight',this)">Hard Lighting</button>
+    <button class="msec-tab" onclick="showMsec('rules',this)">Breaking Rules</button>
+  </div>
+
+  <!-- ===== MANUAL MODE MASTERY ===== -->
+  <div class="msec-panel active" id="msec-manual">
+
+    <div class="card" style="border-left: 3px solid var(--accent); margin-bottom: 10px;">
+      <div class="card-title">The Manual Mode Mindset</div>
+      <p>Manual mode is not harder — it's just a different order of thinking. The camera does nothing automatically. <strong style="color:var(--accent)">You set the creative intent, then dial the exposure to match.</strong> The in-viewfinder meter is your guide.</p>
+    </div>
+
+    <!-- THE METER -->
+    <div class="card">
+      <div class="card-title" style="color:var(--accent3)">📊 Reading the In-Camera Meter</div>
+      <p style="font-size:14px; font-weight:300; margin-bottom:12px;">The meter bar in your viewfinder (or on screen) shows how far off correct exposure you are. <strong style="color:var(--accent3)">Zero = what the camera thinks is correct. Adjust until you're happy.</strong></p>
+
+      <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 14px; margin: 10px 0;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted);">-3</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted);">-2</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted);">-1</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--accent); font-weight:500;">0</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted);">+1</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted);">+2</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted);">+3</span>
+        </div>
+        <div style="height: 8px; background: linear-gradient(90deg, #1a3a5c, #5bb8d4, #7fc97f, #f4a623, #e85555); border-radius: 4px; position:relative;">
+          <div id="meter-needle-bar" style="position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:3px; height:20px; background:white; border-radius:1px; transition:left 0.4s ease;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:10px;">
+          <span style="font-size:12px; color:var(--accent3); font-weight:300;">← Underexposed (too dark)</span>
+          <span style="font-size:12px; color:var(--danger); font-weight:300;">Overexposed (too bright) →</span>
+        </div>
+      </div>
+
+      <div class="highlight highlight-blue" style="margin-top:10px;">
+        <strong>Important:</strong> The meter is calibrated to 18% grey. Snow, black subjects, and backlit scenes will fool it. Trust the histogram over the meter for final judgment.
+      </div>
+    </div>
+
+    <!-- WHAT TO ADJUST FIRST -->
+    <div class="card">
+      <div class="card-title">🎛 The "What Do I Touch First?" Guide</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px; font-weight:300">Tap your primary goal to see what to prioritize.</p>
+
+      <div class="m-dial">
+        <div class="m-dial-btn" onclick="showDialDetail('blur-bg')">
+          <div class="m-dial-label">BG</div>
+          <div class="m-dial-sub">Blur BG</div>
+        </div>
+        <div class="m-dial-btn" onclick="showDialDetail('freeze')">
+          <div class="m-dial-label">❄</div>
+          <div class="m-dial-sub">Freeze</div>
+        </div>
+        <div class="m-dial-btn" onclick="showDialDetail('motion')">
+          <div class="m-dial-label">~</div>
+          <div class="m-dial-sub">Motion Blur</div>
+        </div>
+        <div class="m-dial-btn" onclick="showDialDetail('sharp-all')">
+          <div class="m-dial-label">∞</div>
+          <div class="m-dial-sub">All Sharp</div>
+        </div>
+        <div class="m-dial-btn" onclick="showDialDetail('low-noise')">
+          <div class="m-dial-label">✦</div>
+          <div class="m-dial-sub">Low Noise</div>
+        </div>
+      </div>
+
+      <div class="m-dial-detail" id="dd-blur-bg">
+        <strong style="color:var(--accent)">Goal: Blurry background (bokeh)</strong><br><br>
+        <strong>Start with Aperture</strong> → Set it as wide as possible: f/1.4, f/1.8, or f/2.8.<br>
+        Then set Shutter to at least 1/(focal length) to avoid camera shake.<br>
+        Finally raise ISO until meter reads zero.<br><br>
+        <em>Extra tips: Get close to subject. Use a longer focal length (85mm+). Put subject as far from background as possible.</em>
+      </div>
+      <div class="m-dial-detail" id="dd-freeze">
+        <strong style="color:var(--accent)">Goal: Freeze motion</strong><br><br>
+        <strong>Start with Shutter Speed</strong> → 1/500 minimum for people. 1/1000+ for sports. 1/2000+ for birds/cars.<br>
+        Then set aperture wide enough to let in enough light (f/2.8–f/5.6).<br>
+        Finally raise ISO until meter reads zero.<br><br>
+        <em>In bright daylight you can keep ISO low. Indoors or overcast you may need ISO 1600–6400.</em>
+      </div>
+      <div class="m-dial-detail" id="dd-motion">
+        <strong style="color:var(--accent)">Goal: Creative motion blur</strong><br><br>
+        <strong>Start with Shutter Speed</strong> → For waterfalls: 1/4–2 seconds. For streaking lights: 5–30 seconds. For slight motion: 1/15–1/30.<br>
+        Use tripod — you cannot handhold these speeds.<br>
+        Close aperture (f/8–f/16) to reduce light intake.<br>
+        ISO to minimum (100 or 64).<br>
+        Add ND filter if still too bright.<br>
+      </div>
+      <div class="m-dial-detail" id="dd-sharp-all">
+        <strong style="color:var(--accent)">Goal: Everything sharp front-to-back</strong><br><br>
+        <strong>Start with Aperture</strong> → f/8–f/16 for deep depth of field.<br>
+        Focus at the hyperfocal distance (use calculator tab).<br>
+        Shutter speed fast enough to avoid camera shake — use tripod if needed.<br>
+        ISO as low as possible.<br><br>
+        <em>Careful: above f/16, diffraction softens the image. f/8–f/11 is often the sweet spot.</em>
+      </div>
+      <div class="m-dial-detail" id="dd-low-noise">
+        <strong style="color:var(--accent)">Goal: Minimum noise</strong><br><br>
+        <strong>ISO to minimum</strong> (64 or 100) first — this is the direct cause of noise.<br>
+        Use aperture and shutter to expose correctly at that ISO.<br>
+        If you need a slow shutter: use a tripod.<br>
+        If in low light: wider aperture is better than higher ISO — always trade aperture before ISO.<br><br>
+        <em>RAW files can have noise reduced in post with little quality loss. Shoot RAW when noise matters.</em>
+      </div>
+    </div>
+
+    <!-- COMMON MANUAL MODE MISTAKES -->
+    <div class="card">
+      <div class="card-title" style="color:var(--danger)">⚠ Common Manual Mode Mistakes</div>
+      <div class="qf-tip"><div class="qf-tip-dot" style="background:var(--danger)"></div><div><strong style="color:var(--danger)">Forgetting to re-adjust when light changes.</strong> Moving from shade to sun, or clouds passing, all change exposure. Re-check your meter constantly.</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot" style="background:var(--danger)"></div><div><strong style="color:var(--danger)">Trusting the screen in bright sunlight.</strong> Your LCD lies. Use the histogram — it doesn't.</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot" style="background:var(--danger)"></div><div><strong style="color:var(--danger)">Not accounting for reciprocal rule.</strong> Long lens at slow shutter = camera shake blur, not motion blur. Speed up shutter when using telephoto glass.</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot" style="background:var(--danger)"></div><div><strong style="color:var(--danger)">Left ISO on a high value from last session.</strong> Before shooting: check ISO. Starting at 6400 from last night's shoot will ruin your daylight shots.</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot" style="background:var(--danger)"></div><div><strong style="color:var(--danger)">Closing aperture to get exposure right instead of speeding shutter.</strong> If too bright, speed up shutter first. Only close aperture if you want more depth of field, not just for exposure control.</div></div>
+    </div>
+
+    <!-- QUICK MANUAL SCENARIOS -->
+    <div class="card">
+      <div class="card-title" style="color:var(--accent4)">⚡ Quick: I'm shooting ___. What do I start with?</div>
+      <div class="scenario-grid">
+
+        <div class="scenario-card" onclick="toggleScenario(this)">
+          <div class="scenario-card-header">
+            <div class="scenario-card-icon">🌅</div>
+            <div class="scenario-card-name">Portrait outdoors</div>
+          </div>
+          <div class="scenario-card-pill">Start: Aperture</div>
+          <div class="scenario-card-detail">
+            f/1.8–f/2.8 for blurry background. Shutter 1/200+. ISO to match.<br><br>
+            <strong style="color:var(--accent)">Watch for:</strong> Fast-moving clouds changing exposure. Re-check every few minutes.
+          </div>
+        </div>
+
+        <div class="scenario-card" onclick="toggleScenario(this)">
+          <div class="scenario-card-header">
+            <div class="scenario-card-icon">⚽</div>
+            <div class="scenario-card-name">Fast action / sports</div>
+          </div>
+          <div class="scenario-card-pill">Start: Shutter</div>
+          <div class="scenario-card-detail">
+            1/1000–1/2000. Aperture as wide as lens allows. ISO whatever it takes.<br><br>
+            <strong style="color:var(--accent)">Watch for:</strong> Focus tracking — switch to AF-C / AI Servo.
+          </div>
+        </div>
+
+        <div class="scenario-card" onclick="toggleScenario(this)">
+          <div class="scenario-card-header">
+            <div class="scenario-card-icon">🏔</div>
+            <div class="scenario-card-name">Landscape</div>
+          </div>
+          <div class="scenario-card-pill">Start: Aperture</div>
+          <div class="scenario-card-detail">
+            f/8–f/11. Shutter whatever the light allows. ISO 100. Use tripod if shutter is slower than 1/60.<br><br>
+            <strong style="color:var(--accent)">Focus at:</strong> Hyperfocal distance, not infinity.
+          </div>
+        </div>
+
+        <div class="scenario-card" onclick="toggleScenario(this)">
+          <div class="scenario-card-header">
+            <div class="scenario-card-icon">🌃</div>
+            <div class="scenario-card-name">Night / low light</div>
+          </div>
+          <div class="scenario-card-pill">Start: Aperture</div>
+          <div class="scenario-card-detail">
+            Widest aperture (f/1.8–f/2.8). Shutter as slow as handholdable. ISO until meter is correct.<br><br>
+            <strong style="color:var(--accent)">Tripod:</strong> Enables ISO 100, any shutter speed — far better quality.
+          </div>
+        </div>
+
+        <div class="scenario-card" onclick="toggleScenario(this)">
+          <div class="scenario-card-header">
+            <div class="scenario-card-icon">🕯</div>
+            <div class="scenario-card-name">Indoor / available light</div>
+          </div>
+          <div class="scenario-card-pill">Start: Aperture</div>
+          <div class="scenario-card-detail">
+            f/1.8–f/2.8. Shutter min 1/60 (people) or 1/100 (activity). ISO 800–3200 as needed.<br><br>
+            <strong style="color:var(--accent)">WB:</strong> Avoid Auto. Set manually to tungsten or custom for consistent skin tones.
+          </div>
+        </div>
+
+        <div class="scenario-card" onclick="toggleScenario(this)">
+          <div class="scenario-card-header">
+            <div class="scenario-card-icon">🌊</div>
+            <div class="scenario-card-name">Waterfall / silk water</div>
+          </div>
+          <div class="scenario-card-pill">Start: Shutter</div>
+          <div class="scenario-card-detail">
+            1/4–2 seconds for silk. Use tripod. f/11–f/16. ISO 100. Add ND filter if needed.<br><br>
+            <strong style="color:var(--accent)">Use:</strong> 2-second timer or remote to avoid shake when pressing shutter.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end msec-manual -->
+
+  <!-- ===== TRICKY FOCUS MASTERY ===== -->
+  <div class="msec-panel" id="msec-focus">
+
+    <div class="highlight highlight-blue">
+      <strong>Quick rule:</strong> When autofocus struggles, switch to manual focus (MF) and use focus peaking or magnified view to confirm. When AF works, single-point AF almost always beats zone or auto AF area modes.
+    </div>
+
+    <div class="focus-tabs">
+      <div class="focus-tab active" onclick="showFocusPanel('low-contrast',this)">Low contrast</div>
+      <div class="focus-tab" onclick="showFocusPanel('low-light',this)">Low light</div>
+      <div class="focus-tab" onclick="showFocusPanel('moving',this)">Moving subjects</div>
+      <div class="focus-tab" onclick="showFocusPanel('through',this)">Through obstacles</div>
+      <div class="focus-tab" onclick="showFocusPanel('shallow',this)">Shallow DOF</div>
+      <div class="focus-tab" onclick="showFocusPanel('macro',this)">Macro</div>
+    </div>
+
+    <!-- PANELS -->
+    <div class="focus-panel active" id="fp-low-contrast">
+      <div class="card">
+        <div class="card-title" style="color:var(--accent3)">Low Contrast Subjects</div>
+        <p><em>Blank walls, clear skies, fog, white clothing — AF has no edge to lock onto.</em></p>
+        <div class="bl-step">
+          <div class="bl-num">1</div>
+          <div class="bl-content"><div class="bl-title">Find contrast nearby</div><div class="bl-body">Aim at an edge near your subject at the same distance (a collar seam, a strand of hair, the edge of a window). Lock focus (AF-S half-press or AF-L button), recompose, shoot.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">2</div>
+          <div class="bl-content"><div class="bl-title">Switch to manual focus</div><div class="bl-body">If no edge is available, switch to MF. Use your camera's magnified view (usually the + button during live view) to zoom in on the subject and manually turn the focus ring until sharp.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">3</div>
+          <div class="bl-content"><div class="bl-title">Use focus peaking (if available)</div><div class="bl-body">Many mirrorless cameras highlight sharp edges in a color overlay in MF mode. Enable it in menu. Makes manual focus significantly faster and more accurate in the field.</div></div>
+        </div>
+        <div class="highlight highlight-orange" style="margin-top:10px">
+          <strong>Pro:</strong> For portraits against a blank background, AF on the eye then recompose is faster and more reliable than fighting AF on white skin.
+        </div>
+      </div>
+    </div>
+
+    <div class="focus-panel" id="fp-low-light">
+      <div class="card">
+        <div class="card-title" style="color:var(--accent3)">Focusing in Low Light / Dark</div>
+        <p><em>AF beams around or hunts back and forth. The subject is barely visible.</em></p>
+        <div class="bl-step">
+          <div class="bl-num">1</div>
+          <div class="bl-content"><div class="bl-title">Use center AF point only</div><div class="bl-body">Center AF points are cross-type — the most sensitive. Switch to single center point and aim it at the brightest or highest-contrast part of your subject.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">2</div>
+          <div class="bl-content"><div class="bl-title">Enable AF assist beam</div><div class="bl-body">Built-in or flash-mounted AF assist beams project a grid or light pattern onto the subject to help AF lock in dark environments. Enable in camera menu.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">3</div>
+          <div class="bl-content"><div class="bl-title">Use a torch / phone light briefly</div><div class="bl-body">In total darkness: have a partner shine a phone light on the subject, half-press to lock focus (AF-S), turn off light, shoot. Focus will hold if you don't release the shutter button.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">4</div>
+          <div class="bl-content"><div class="bl-title">Switch to manual + infinity focus</div><div class="bl-body">For astro and distant night subjects: switch to MF, focus to infinity (∞ mark on lens). Then pull back slightly — most lenses focus past infinity. Confirm on a bright star using magnified view.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="focus-panel" id="fp-moving">
+      <div class="card">
+        <div class="card-title" style="color:var(--accent3)">Tracking Moving Subjects</div>
+        <p><em>The subject keeps escaping the AF point. Focus is inconsistent.</em></p>
+        <div class="bl-step">
+          <div class="bl-num">1</div>
+          <div class="bl-content"><div class="bl-title">Switch to AF-C / AI Servo</div><div class="bl-body">Continuous autofocus tracks moving subjects and predicts where they'll be when the shutter fires. This is non-negotiable for anything that moves.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">2</div>
+          <div class="bl-content"><div class="bl-title">Use subject tracking / Eye-AF</div><div class="bl-body">Mirrorless cameras (and newer DSLRs) have subject tracking and Eye-AF. Enable it — the camera locks onto eyes automatically. Game-changing for portrait and street work.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">3</div>
+          <div class="bl-content"><div class="bl-title">Use zone AF, not single point</div><div class="bl-body">For fast unpredictable movement (birds, football), use a wider zone or dynamic AF area so the subject can move without escaping the AF region. The camera picks the best point within the zone.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">4</div>
+          <div class="bl-content"><div class="bl-title">Pre-focus and wait (panning)</div><div class="bl-body">For predictable paths (runners, cars): pre-focus on a point the subject will pass through, then shoot as they enter the frame. Use burst mode. Panning: match camera movement to subject speed — keep subject still in frame while background blurs.</div></div>
+        </div>
+        <div class="highlight highlight-orange" style="margin-top:10px">
+          <strong>Back-button focus (BBF):</strong> Move AF activation off the shutter button to a back button (AF-ON). This lets you hold focus on a moving subject while also having the ability to pause tracking — the most powerful focus technique for action.
+        </div>
+      </div>
+    </div>
+
+    <div class="focus-panel" id="fp-through">
+      <div class="card">
+        <div class="card-title" style="color:var(--accent3)">Focusing Through Obstacles</div>
+        <p><em>Shooting through glass, fences, foliage, crowds — AF locks on the wrong thing.</em></p>
+        <div class="bl-step">
+          <div class="bl-num">1</div>
+          <div class="bl-content"><div class="bl-title">Through glass — touch the glass</div><div class="bl-body">Press the lens against the glass (or very close). Eliminates reflections and helps AF reach through. Use a rubber lens hood to seal against glass and block reflections.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">2</div>
+          <div class="bl-content"><div class="bl-title">Through fences — open aperture wide</div><div class="bl-body">Set aperture to f/1.8–f/2.8 and get your lens close to the fence gap. The fence wire goes far out of focus and essentially disappears. Focus manually on your subject through the gap.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">3</div>
+          <div class="bl-content"><div class="bl-title">Through foliage — use MF</div><div class="bl-body">AF will hunt between leaves and background. Switch to MF, use the focus ring to move past the foliage to your subject. Use magnified view if available to confirm.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">4</div>
+          <div class="bl-content"><div class="bl-title">Through crowds — single AF point, high position</div><div class="bl-body">Hold the camera above the crowd and aim down slightly. Use a single AF point placed on your subject. In burst mode, capture as gaps open in the crowd.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="focus-panel" id="fp-shallow">
+      <div class="card">
+        <div class="card-title" style="color:var(--accent3)">Nailing Focus at Shallow Depth of Field</div>
+        <p><em>At f/1.4–f/2.8 the focal plane is razor thin. The eye should be sharp, not the ear or nose.</em></p>
+        <div class="bl-step">
+          <div class="bl-num">1</div>
+          <div class="bl-content"><div class="bl-title">AF point directly on the eye</div><div class="bl-body">Don't focus and recompose at wide apertures — even slight movement shifts the plane of focus. Place the single AF point on the near eye directly and shoot from there.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">2</div>
+          <div class="bl-content"><div class="bl-title">Use Eye-AF if your camera has it</div><div class="bl-body">Sony, Canon R, Nikon Z, Fujifilm — all have Eye-AF in live view or always-on. It locks to the pupil with sub-millimetre accuracy. Use it at f/1.2–f/2 without hesitation.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">3</div>
+          <div class="bl-content"><div class="bl-title">Shoot a burst, not a single frame</div><div class="bl-body">At f/1.4, even breathing or a slight lean changes what's sharp. Fire 5–10 frames per second (burst) and select the sharpest. Delete the rest.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">4</div>
+          <div class="bl-content"><div class="bl-title">Stop moving after you focus</div><div class="bl-body">In AF-S (single-shot), once you half-press and lock, don't move forward or backward. Any change in your-to-subject distance shifts the plane of focus entirely out at f/1.4.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="focus-panel" id="fp-macro">
+      <div class="card">
+        <div class="card-title" style="color:var(--accent3)">Macro / Extreme Close-Up Focus</div>
+        <p><em>At high magnification, depth of field is measured in millimetres. AF hunts constantly.</em></p>
+        <div class="bl-step">
+          <div class="bl-num">1</div>
+          <div class="bl-content"><div class="bl-title">Use manual focus exclusively</div><div class="bl-body">AF rarely works reliably in macro. Switch to MF. Set your desired magnification via focus ring first, then rock your body forward and back until sharp — this is faster than turning the ring.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">2</div>
+          <div class="bl-content"><div class="bl-title">Use a tripod + focus rail</div><div class="bl-body">A focusing rail lets you move the camera tiny increments precisely. Essential for studio macro. In the field, brace elbows against your body or use monopod.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">3</div>
+          <div class="bl-content"><div class="bl-title">Use focus stacking for more DOF</div><div class="bl-body">Take 5–20 frames at slightly different focus distances, each shifting forward a tiny amount. Merge in Photoshop or Helicon Focus. Achieves impossible DOF in a single final image.</div></div>
+        </div>
+        <div class="bl-step">
+          <div class="bl-num">4</div>
+          <div class="bl-content"><div class="bl-title">Use a remote shutter</div><div class="bl-body">Any vibration from pressing the shutter causes blur at macro distances. Use a remote release or 2-second self-timer. Also enable mirror lockup on DSLRs.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end msec-focus -->
+
+  <!-- ===== DIFFICULT LIGHTING ===== -->
+  <div class="msec-panel" id="msec-hardlight">
+
+    <div class="highlight highlight-orange">
+      <strong>Difficult light truth:</strong> There's no truly bad light — only unexpected light. The three hardest are: backlight, harsh overhead sun, and extreme low light. Each has a playbook.
+    </div>
+
+    <!-- BACKLIGHT -->
+    <div class="card">
+      <div class="card-title">☀ Backlight / Contre-Jour</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300"><em>Light source is behind your subject. Subject goes dark (silhouette) or muddy.</em></p>
+
+      <div class="expand-card open">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">🎯</span>
+            <div>
+              <div class="expand-title">Option A: Expose for the subject</div>
+              <div class="expand-snip">Subject correctly lit, bright background blown out</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p><strong style="color:var(--accent)">How:</strong> Switch metering to Spot or Center-weighted. Point it at your subject's face. The background will overexpose — accept it. Or dial +1.5 to +2 stops exposure compensation in Av mode.</p>
+          <p><strong style="color:var(--accent)">Best for:</strong> Portraits where the face must be correctly lit. Lifestyle, editorial, documentary.</p>
+          <p><strong style="color:var(--accent)">Alternative — Fill Flash:</strong> Use flash at -1 to -2 EV (fill power) to light the subject while the camera exposes for the background. Balances sky and face. Looks natural when flash is subtle.</p>
+        </div>
+      </div>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">🌑</span>
+            <div>
+              <div class="expand-title">Option B: Expose for the background (silhouette)</div>
+              <div class="expand-snip">Subject goes black, background correct — dramatic effect</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p><strong style="color:var(--accent)">How:</strong> Meter on the bright sky/background. Subject goes completely dark. Use spot meter on the bright area and dial -0.5 to -1 EV so the background has rich color, not blown white.</p>
+          <p><strong style="color:var(--accent)">Best for:</strong> Sunrise/sunset silhouettes, dramatic environmental portraits, minimalist images where shape matters more than face detail.</p>
+          <p><strong style="color:var(--accent)">Composition tip:</strong> For silhouettes, subject shape must be distinctive and clear. Profile views usually work better than straight-on.</p>
+        </div>
+      </div>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">✨</span>
+            <div>
+              <div class="expand-title">Option C: Use backlight creatively (rim / halo)</div>
+              <div class="expand-snip">Glowing hair, rim lighting, dreamy haze</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p><strong style="color:var(--accent)">How:</strong> Position subject so light wraps around them, creating a glow or rim on hair/edges. Expose for the face (+1 to +1.5 EC). Slight underexposure of background enhances the rim.</p>
+          <p><strong style="color:var(--accent)">Golden hour tip:</strong> Backlit at golden hour creates a warm halo that's almost impossible to recreate with artificial light. Position subject between you and the sun, just off-axis from direct sun.</p>
+          <p><strong style="color:var(--accent)">Lens flare:</strong> Backlit images invite flare. A lens hood minimises unwanted flare; removing it and slightly angling can create intentional artistic flare.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HARSH OVERHEAD SUN -->
+    <div class="card">
+      <div class="card-title" style="color:var(--accent2)">🌞 Harsh Overhead / Midday Sun</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300"><em>Hard shadows under eyes, nose, chin. High contrast. Subject squinting.</em></p>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">🌳</span>
+            <div>
+              <div class="expand-title">Solution 1: Find Open Shade</div>
+              <div class="expand-snip">Best fix. Free, instant, dramatically better light.</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p>Move subject under a tree, overhang, building shade, or any structure that blocks direct sun. Open shade gives soft, even, diffused light with no harsh shadows. The sky acts as a giant softbox.</p>
+          <p><strong style="color:var(--accent)">Pro tip:</strong> Position subject facing the open sky (not toward the dark shade interior) for the best catch-lights in eyes and most flattering light direction.</p>
+        </div>
+      </div>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">⚡</span>
+            <div>
+              <div class="expand-title">Solution 2: Fill Flash (Dragging the Sun)</div>
+              <div class="expand-snip">Flash fills harsh shadows while keeping background exposed</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p>Use flash at -1 to -1.5 EV to fill the shadows on your subject's face. Camera exposes for the bright background at sync speed (usually 1/250s or slower). Use HSS (High Speed Sync) if you need a wider aperture — it allows flash at faster shutter speeds.</p>
+          <p><strong style="color:var(--accent)">Settings:</strong> Av mode. Set aperture for background exposure. Flash at fill power (-1 to -1.5 EV). Result: balanced foreground and background.</p>
+        </div>
+      </div>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">🪞</span>
+            <div>
+              <div class="expand-title">Solution 3: Reflector</div>
+              <div class="expand-snip">Bounce existing sun back onto the shadowed side</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p>A collapsible reflector (silver for more punch, gold for warmth, white for subtle fill) bounced toward the shadow side of the face eliminates raccoon eyes and lifts the shadows naturally. No batteries needed.</p>
+          <p><strong style="color:var(--accent)">Field tip:</strong> Even a white shirt, a notebook, or a white car door can serve as a makeshift reflector. Get creative.</p>
+        </div>
+      </div>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">📷</span>
+            <div>
+              <div class="expand-title">Solution 4: Lean Into It (High Key / Graphic)</div>
+              <div class="expand-snip">Use the harsh light deliberately for editorial/dramatic effect</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p>Harsh midday light creates graphic, high-contrast images that are uniquely powerful in black and white. Strong shadows become part of the composition. Overexpose deliberately for high-key editorial. Works brilliantly for architecture, street, and conceptual work.</p>
+          <p><strong style="color:var(--accent)">B&W tip:</strong> Shoot RAW in colour, convert to B&W in post. Harsh light + B&W conversion = striking graphic images.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTREME LOW LIGHT -->
+    <div class="card">
+      <div class="card-title" style="color:var(--accent3)">🌑 Extreme Low Light / Night</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300"><em>Barely visible subjects. Camera struggles to meter. Noise is extreme.</em></p>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">🔆</span>
+            <div>
+              <div class="expand-title">Handheld in low light: the priority order</div>
+              <div class="expand-snip">Aperture → Shutter → ISO — in this order</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p><strong style="color:var(--accent)">Step 1 — Aperture:</strong> Open as wide as your lens allows. f/1.8 lets in 4× more light than f/3.5. This is your biggest lever.</p>
+          <p><strong style="color:var(--accent)">Step 2 — Shutter:</strong> Set minimum safe handheld speed. 1/focal-length rule. With IBIS: you may be able to go 3–5 stops slower.</p>
+          <p><strong style="color:var(--accent)">Step 3 — ISO:</strong> Raise until exposure is correct. Accept grain — a noisy sharp shot beats a blurry clean one. ISO 3200–6400 on modern cameras is very usable.</p>
+          <p><strong style="color:var(--accent)">Enable IBIS:</strong> Always turn on in-body image stabilization at night. It's worth 3–5 additional stops.</p>
+        </div>
+      </div>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">🔭</span>
+            <div>
+              <div class="expand-title">Tripod at night: the quality path</div>
+              <div class="expand-snip">ISO 100, any shutter speed — dramatically better quality</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p>With tripod: set ISO 100, f/8 (sharp), and let shutter go as long as needed (10 seconds, 30 seconds, minutes). Zero noise. Maximum dynamic range. Use 2-second timer or remote to avoid camera shake on the press.</p>
+          <p><strong style="color:var(--accent)">Cityscape:</strong> Blue hour (just after sunset) is ideal — sky still has ambient light, city lights are on, and you can balance both without HDR.</p>
+          <p><strong style="color:var(--accent)">Milky Way:</strong> 500 Rule: max shutter = 500 ÷ (focal length × crop factor). ISO 3200–6400. f/2.8 or faster. Use Calculators tab to compute exact values.</p>
+        </div>
+      </div>
+
+      <div class="expand-card">
+        <div class="expand-summary" onclick="toggleExpand(this.parentElement)">
+          <div class="expand-summary-left">
+            <span class="expand-icon">🎯</span>
+            <div>
+              <div class="expand-title">Metering in low light</div>
+              <div class="expand-snip">The meter gets confused — here's how to override it</div>
+            </div>
+          </div>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body">
+          <p>The camera's meter tries to average everything to 18% grey. In low light scenes (dark restaurant, candlelit room), it will overexpose to "brighten" the scene and lose atmosphere. Dial down -1 to -2 stops EC to preserve the mood.</p>
+          <p>For subjects lit against dark backgrounds (a musician on a dark stage): meter will overexpose. Switch to spot meter on the subject's face and expose for that.</p>
+          <p><strong style="color:var(--accent)">Test + histogram:</strong> Take a test shot, check histogram. Adjust. Repeat. In low light especially, chimping is essential.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end msec-hardlight -->
+
+  <!-- ===== COMPOSITION: RULES vs REALITY ===== -->
+  <div class="msec-panel" id="msec-rules">
+
+    <div class="highlight highlight-blue">
+      <strong>The framework:</strong> Composition rules exist because they work — most of the time. Know <em>why</em> a rule works, and you'll know exactly when and how to break it with intention.
+    </div>
+
+    <div class="card">
+      <div class="card-title">Rules — Apply or Break?</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px; font-weight:300">Tap each rule to see the full picture — when it works and when to ignore it.</p>
+
+      <div class="break-rule open" onclick="this.classList.toggle('open')">
+        <div class="break-rule-header">
+          <div class="break-rule-left">
+            <span style="font-size:16px">⊞</span>
+            <div class="break-rule-name">Rule of Thirds</div>
+          </div>
+          <span class="break-rule-verdict verdict-both">Context-dependent</span>
+        </div>
+        <div class="break-rule-body">
+          <p><strong style="color:var(--accent)">Why it works:</strong> Off-center placement creates visual tension and gives the image room to "breathe." It feels dynamic without being chaotic. The eye travels through the frame.</p>
+          <p><strong style="color:var(--accent4)">Keep it when:</strong> You want dynamism. Landscapes with an interesting foreground. Portraits where you want space for the subject to "look into." Any scene with clear foreground/background relationship.</p>
+          <p><strong style="color:var(--accent2)">Break it when:</strong> The subject demands symmetry (reflections, architecture). You want confrontational directness (environmental portrait looking at camera). The subject itself is so interesting it doesn't need compositional tension. Minimalism with negative space sometimes works better centered.</p>
+          <p><strong style="color:var(--accent3)">The test:</strong> Take it both ways. Compare. Your gut will tell you which works.</p>
+        </div>
+      </div>
+
+      <div class="break-rule" onclick="this.classList.toggle('open')">
+        <div class="break-rule-header">
+          <div class="break-rule-left">
+            <span style="font-size:16px">↔</span>
+            <div class="break-rule-name">Level Horizon</div>
+          </div>
+          <span class="break-rule-verdict verdict-keep">Usually keep</span>
+        </div>
+        <div class="break-rule-body">
+          <p><strong style="color:var(--accent)">Why it works:</strong> Humans are wired to notice even 1–2° of tilt. A crooked horizon reads as a mistake, not a choice — unless the tilt is extreme and intentional.</p>
+          <p><strong style="color:var(--accent4)">Keep it when:</strong> Any seascape, landscape, or architecture shot. Anywhere a "true" horizon exists or is implied.</p>
+          <p><strong style="color:var(--accent2)">Break it when:</strong> Dutch angle — a strong 20–30° tilt — creates tension, unease, or dynamism. Used in action, editorial, horror. Half-measures look like accidents. Go extreme or don't go at all.</p>
+          <p><strong style="color:var(--accent3)">In the field:</strong> Use your camera's electronic level display (often mapped to a custom button or in the viewfinder). Turn it on habitually.</p>
+        </div>
+      </div>
+
+      <div class="break-rule" onclick="this.classList.toggle('open')">
+        <div class="break-rule-header">
+          <div class="break-rule-left">
+            <span style="font-size:16px">→</span>
+            <div class="break-rule-name">Leading Lines</div>
+          </div>
+          <span class="break-rule-verdict verdict-keep">Almost always use</span>
+        </div>
+        <div class="break-rule-body">
+          <p><strong style="color:var(--accent)">Why it works:</strong> The human eye follows lines. Lines that enter from a corner and converge create depth and draw attention to the endpoint. It's one of the strongest compositional tools in photography.</p>
+          <p><strong style="color:var(--accent4)">Keep it when:</strong> You have any line available — road, path, fence, river, railway, shadow, railing. Almost always worth using.</p>
+          <p><strong style="color:var(--accent2)">Break it when:</strong> The line leads the eye OUT of frame instead of toward the subject — this is a mistake, not a break. Counter-intuitive lines (entering from centre, splitting frame) can work for avant-garde and editorial.</p>
+          <p><strong style="color:var(--accent3)">Pro tip:</strong> Lines don't have to be physical objects. Rows of people, a band of light, the direction someone is looking — all function as leading lines.</p>
+        </div>
+      </div>
+
+      <div class="break-rule" onclick="this.classList.toggle('open')">
+        <div class="break-rule-header">
+          <div class="break-rule-left">
+            <span style="font-size:16px">◯</span>
+            <div class="break-rule-name">Framing Elements</div>
+          </div>
+          <span class="break-rule-verdict verdict-both">When available</span>
+        </div>
+        <div class="break-rule-body">
+          <p><strong style="color:var(--accent)">Why it works:</strong> A natural frame within the frame directs attention, adds depth, provides context, and creates a sense of discovery (the viewer looks through something to reach the subject).</p>
+          <p><strong style="color:var(--accent4)">Keep it when:</strong> A natural frame genuinely exists and doesn't feel forced — archways, windows, tunnels, overhanging branches, doorways, gaps in rocks.</p>
+          <p><strong style="color:var(--accent2)">Break it when:</strong> The frame competes with the subject or is forced/unnatural. A random branch in the corner is not a frame — it's a distraction. Avoid framing devices that are more interesting than the subject.</p>
+        </div>
+      </div>
+
+      <div class="break-rule" onclick="this.classList.toggle('open')">
+        <div class="break-rule-header">
+          <div class="break-rule-left">
+            <span style="font-size:16px">↕</span>
+            <div class="break-rule-name">Odd Numbers (Rule of Odds)</div>
+          </div>
+          <span class="break-rule-verdict verdict-both">Soft guideline</span>
+        </div>
+        <div class="break-rule-body">
+          <p><strong style="color:var(--accent)">Why it works:</strong> Groups of odd numbers (3, 5, 7 subjects) feel more natural and less symmetrical than even groups. Even numbers create pairs — odd numbers create a dynamic relationship.</p>
+          <p><strong style="color:var(--accent4)">Keep it when:</strong> Photographing multiple subjects or objects where you control placement. Three flowers, five people, three stones.</p>
+          <p><strong style="color:var(--accent2)">Break it when:</strong> You can't control it (documentary, street, candids). Or when pairs are the point — two people in love, two buildings mirroring, duality as a concept.</p>
+        </div>
+      </div>
+
+      <div class="break-rule" onclick="this.classList.toggle('open')">
+        <div class="break-rule-header">
+          <div class="break-rule-left">
+            <span style="font-size:16px">✂</span>
+            <div class="break-rule-name">Don't Cut at Joints</div>
+          </div>
+          <span class="break-rule-verdict verdict-keep">Usually follow</span>
+        </div>
+        <div class="break-rule-body">
+          <p><strong style="color:var(--accent)">The rule:</strong> Don't crop people at natural joint points — knees, ankles, wrists, neck. It looks like amputation and feels wrong.</p>
+          <p><strong style="color:var(--accent4)">Keep it when:</strong> Framing portraits or full-body shots. Crop at mid-thigh, waist, mid-chest, or head and shoulders — not at knees, ankles, or wrists.</p>
+          <p><strong style="color:var(--accent2)">Break it when:</strong> Abstract close-ups intentionally fragment the body for artistic effect. Fashion and editorial frequently use tight crops that isolate body parts deliberately.</p>
+        </div>
+      </div>
+
+      <div class="break-rule" onclick="this.classList.toggle('open')">
+        <div class="break-rule-header">
+          <div class="break-rule-left">
+            <span style="font-size:16px">🎯</span>
+            <div class="break-rule-name">Simple Backgrounds</div>
+          </div>
+          <span class="break-rule-verdict verdict-keep">Almost always</span>
+        </div>
+        <div class="break-rule-body">
+          <p><strong style="color:var(--accent)">Why it works:</strong> The eye is attracted to faces and contrast. A busy background competes with the subject. Simplifying the background makes the subject undeniably the subject.</p>
+          <p><strong style="color:var(--accent4)">Keep it when:</strong> Portraits, wildlife, products, any shot where one thing is the clear subject.</p>
+          <p><strong style="color:var(--accent2)">Break it when:</strong> Environmental context is essential. A portrait of a chef in a messy kitchen uses the chaos intentionally. Documentary and street photography often require context — the background is part of the story. In these cases, control the complexity by using it purposefully rather than eliminating it.</p>
+        </div>
+      </div>
+
+    </div><!-- end card -->
+
+    <div class="card">
+      <div class="card-title" style="color:var(--accent4)">⚡ Quick Field Composition Checklist</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px; font-weight:300">Before you press the shutter, run through this in 5 seconds:</p>
+      <div class="qf-tip"><div class="qf-tip-dot"></div><div><strong>What is the subject?</strong> Is it unmistakably clear what this image is about?</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot"></div><div><strong>Check the edges.</strong> Is anything accidentally cut off? Any distracting element entering the frame?</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot"></div><div><strong>Check the background.</strong> Is there a pole/tree/sign growing out of someone's head?</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot"></div><div><strong>Is the horizon level?</strong> (Unless intentionally tilted.)</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot"></div><div><strong>Can I get closer?</strong> Filling the frame almost always improves the image.</div></div>
+      <div class="qf-tip"><div class="qf-tip-dot"></div><div><strong>Could a different angle improve it?</strong> Lower, higher, from the other side?</div></div>
+    </div>
+
+  </div><!-- end msec-rules -->
+
+</div><!-- end page-mastery -->
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="footer">
+  FIELDGUIDE PHOTOGRAPHY HANDBOOK · INTERACTIVE POCKET REFERENCE<br>
+  <span style="margin-top:6px; display:block; opacity:0.5">Built for the field. All settings are guidelines — great photography breaks every rule.</span>
+</div>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ACCORDION
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// DECISION TREE
+function showDTResult(id) {
+  document.querySelectorAll('.dt-result').forEach(r => r.classList.remove('show'));
+  const el = document.getElementById('dt-' + id);
+  if (el) { el.classList.add('show'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+}
+
+// LIGHT CARDS
+function toggleLight(card) {
+  const wasActive = card.classList.contains('active');
+  document.querySelectorAll('.light-card').forEach(c => c.classList.remove('active'));
+  if (!wasActive) card.classList.add('active');
+}
+
+// HISTOGRAMS
+function drawHistogram(id, type) {
+  const container = document.getElementById(id);
+  if (!container) return;
+  container.innerHTML = '';
+  const bars = 20;
+  for (let i = 0; i < bars; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'hist-bar';
+    let h;
+    if (type === 'good') {
+      const center = (i - bars / 2) / (bars / 2);
+      h = Math.max(4, Math.round(55 * Math.exp(-center * center * 4)));
+    } else if (type === 'over') {
+      h = i < 12 ? Math.max(2, Math.round(20 * (i / 12))) : Math.round(20 + (i - 12) * 5);
+    } else {
+      h = i > 8 ? Math.max(2, Math.round(20 * ((bars - i) / 12))) : Math.round(50 - i * 4);
+    }
+    bar.style.height = Math.min(h, 52) + 'px';
+    bar.style.background = type === 'over' && i > 16 ? '#e85555' :
+                           type === 'under' && i < 3 ? '#5bb8d4' : 'rgba(244,166,35,0.6)';
+    container.appendChild(bar);
+  }
+}
+
+// CHEAT SHEET FILTER
+function filterCS(cat, chip) {
+  document.querySelectorAll('#cs-chips .chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  document.querySelectorAll('.cs-item').forEach(item => {
+    item.style.display = (cat === 'all' || item.dataset.cat.includes(cat)) ? '' : 'none';
+  });
+}
+
+// GLOSSARY SEARCH
+function filterGlossary(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.glossary-item').forEach(item => {
+    const text = item.textContent.toLowerCase();
+    item.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+  });
+}
+
+// SCROLL TO TOP
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('show', window.scrollY > 300);
+});
+
+// ===== CALCULATORS =====
+
+const apertureValues = { 'f/1.4': 1.4, 'f/1.8': 1.8, 'f/2': 2, 'f/2.8': 2.8, 'f/4': 4, 'f/5.6': 5.6, 'f/8': 8, 'f/11': 11, 'f/16': 16, 'f/22': 22 };
+
+function stopsFromAperture(f) { return 2 * Math.log2(f); }
+function formatShutter(sec) {
+  if (sec >= 1) return sec % 1 === 0 ? sec + '"' : sec.toFixed(1) + '"';
+  const frac = Math.round(1 / sec);
+  return '1/' + frac;
+}
+
+function calcExposure() {
+  const ap1 = apertureValues[document.getElementById('exp-ap1').value];
+  const ap2 = apertureValues[document.getElementById('exp-ap2').value];
+  const ss1 = parseFloat(document.getElementById('exp-ss1').value);
+  const iso1 = parseFloat(document.getElementById('exp-iso1').value);
+  const iso2 = parseFloat(document.getElementById('exp-iso2').value);
+
+  const apStopDiff = stopsFromAperture(ap2) - stopsFromAperture(ap1);
+  const isoStopDiff = Math.log2(iso2 / iso1);
+  const totalDiff = apStopDiff - isoStopDiff;
+  const newSS = ss1 * Math.pow(2, totalDiff);
+
+  const res = document.getElementById('exp-result');
+  const val = document.getElementById('exp-result-val');
+  const note = document.getElementById('exp-result-note');
+  val.textContent = formatShutter(newSS);
+  const stops = Math.abs(totalDiff).toFixed(1);
+  note.textContent = `New shutter speed for equivalent exposure · ${totalDiff > 0 ? '+' : ''}${totalDiff.toFixed(1)} stops adjusted`;
+  res.classList.add('show');
+}
+
+function calcDOF() {
+  const f = parseFloat(document.getElementById('dof-ap').value);
+  const fl = parseFloat(document.getElementById('dof-fl').value);
+  const dist = parseFloat(document.getElementById('dof-dist').value);
+  const crop = parseFloat(document.getElementById('dof-sensor').value);
+  const coc = 0.029 / crop; // circle of confusion in mm
+
+  const fl_m = fl / 1000;
+  const coc_m = coc / 1000;
+  const dist_m = dist;
+
+  const hyperfocal = (fl_m * fl_m) / (f * coc_m);
+  const near = (hyperfocal * dist_m) / (hyperfocal + dist_m - fl_m);
+  const far = hyperfocal * dist_m / (hyperfocal - dist_m + fl_m);
+
+  let dof;
+  let farStr;
+  if (dist_m >= hyperfocal) {
+    dof = Infinity;
+    farStr = '∞';
+  } else {
+    dof = far - near;
+    farStr = far.toFixed(2) + 'm';
+  }
+
+  const res = document.getElementById('dof-result');
+  const val = document.getElementById('dof-result-val');
+  const note = document.getElementById('dof-result-note');
+  const extra = document.getElementById('dof-result-extra');
+
+  val.textContent = dof === Infinity ? '∞ (all in focus)' : dof.toFixed(2) + 'm in focus';
+  note.textContent = `Near sharp: ${near.toFixed(2)}m · Far sharp: ${farStr}`;
+  extra.textContent = `Hyperfocal distance: ${hyperfocal.toFixed(1)}m`;
+  res.classList.add('show');
+}
+
+function calcHandhold() {
+  const fl = parseFloat(document.getElementById('hh-fl').value);
+  const crop = parseFloat(document.getElementById('hh-crop').value);
+  const ibis = parseFloat(document.getElementById('hh-ibis').value);
+  const effectiveFL = fl * crop;
+  const baseMin = 1 / effectiveFL;
+  const withStab = baseMin / Math.pow(2, ibis);
+
+  const res = document.getElementById('hh-result');
+  document.getElementById('hh-result-val').textContent = formatShutter(withStab);
+  document.getElementById('hh-result-note').textContent = `Without stabilization: ${formatShutter(baseMin)} · Effective focal length: ${Math.round(effectiveFL)}mm`;
+  res.classList.add('show');
+}
+
+function calcMilkyWay() {
+  const fl = parseFloat(document.getElementById('mw-fl').value);
+  const crop = parseFloat(document.getElementById('mw-crop').value);
+  const effectiveFL = fl * crop;
+  const maxExp = Math.round(500 / effectiveFL);
+
+  const res = document.getElementById('mw-result');
+  document.getElementById('mw-result-val').textContent = maxExp + ' seconds';
+  document.getElementById('mw-result-note').textContent = `500 rule: 500 ÷ ${effectiveFL}mm = ${maxExp}s max before star trails. Recommend ISO 3200–6400, f/2.8 or wider.`;
+  res.classList.add('show');
+}
+
+// INIT
+window.addEventListener('DOMContentLoaded', () => {
+  drawHistogram('hist-good', 'good');
+  drawHistogram('hist-over', 'over');
+  drawHistogram('hist-under', 'under');
+});
+
+// MASTERY SECTION TABS
+function showMsec(id, btn) {
+  document.querySelectorAll('.msec-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.msec-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('msec-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// EXPAND CARDS (summary + depth)
+function toggleExpand(card) {
+  const wasOpen = card.classList.contains('open');
+  // Allow multiple open at once for this component
+  card.classList.toggle('open');
+}
+
+// DIAL DETAIL (manual mode)
+function showDialDetail(id) {
+  document.querySelectorAll('.m-dial-detail').forEach(d => d.classList.remove('show'));
+  document.querySelectorAll('.m-dial-btn').forEach(b => b.classList.remove('active'));
+  const detail = document.getElementById('dd-' + id);
+  if (detail) {
+    detail.classList.add('show');
+    detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  // highlight the clicked button
+  event.currentTarget.classList.add('active');
+}
+
+// SCENARIO CARDS
+function toggleScenario(card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+// FOCUS PANELS
+function showFocusPanel(id, tab) {
+  document.querySelectorAll('.focus-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.focus-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('fp-' + id).classList.add('active');
+  tab.classList.add('active');
+}
+</script>
+</body>
+</html>
